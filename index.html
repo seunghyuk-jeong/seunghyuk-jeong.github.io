@@ -57,6 +57,8 @@ button,input{font:inherit;color:inherit}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin:0}
 .info dt{color:var(--mute)}
 .info dd{margin:0}
+.info dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+.info dd a:hover{color:var(--hi)}
 .intro,.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .intro p,.tx p{margin:0;max-width:56ch;line-height:1.55}
 .intro .en,.tx .en{color:var(--mute)}
@@ -188,13 +190,13 @@ const P=[
    {p:1},
    {i:'diagram-02',c:[1,7]},{i:'diagram-03',c:[6,7],up:1},{i:'diagram-04',c:[2,7]},{i:'diagram-05',w:'f'},
    {i:'img-01',w:'f'},{i:'img-02',w:'l'},{i:'img-03',w:'l',at:'r'},{i:'img-04',w:'f'}],
-  ko:[['프로그램','공공 수영장, 커뮤니티 공간, 유수지'],['위치','서울 면목유수지'],['과정','설계 스튜디오'],['지도','Soohyun Chang'],['연도','2025']],
-  en:[['Program','Public pool, community space, retention basin'],['Site','Myeonmok Retention Basin, Seoul'],['Course','Design studio'],['Tutor','Soohyun Chang'],['Year','2025']],
+  ko:[['프로그램','공공 수영장, 커뮤니티 공간, 유수지'],['위치','서울 면목유수지'],['과정','설계 스튜디오 III'],['지도','장수현, 임근영'],['연도','2025']],
+  en:[['Program','Public pool, community space, retention basin'],['Site','Myeonmok Retention Basin, Seoul'],['Course','Design Studio III'],['Tutor','Soohyun Chang, Keunyoung Lim'],['Year','2025']],
   d:['도심의 버려진 유수지를 사람들이 머물고 싶은 장소로 바꿀 수 있을까요? 홍수를 막기 위해 만들어진 면목유수지에 공공 수영장, 커뮤니티 공간을 결합해 새로운 도시 거점으로 만들고자 합니다. 우선 주거지와 중랑천을 가로막던 콘크리트 주차장을 걷어내고 빗물이 스며들 수 있는 흙바닥과 습지를 회복했습니다. 이렇게 모은 빗물과 하천수를 자연 정화해 순환시킴으로써, 도심의 온도를 낮추면서도 집중호우 시 본래의 방재 기능까지 유지하도록 구성했습니다.',
    '이를 실현하기 위해 빗물을 모으는 6.5m 크기의 기본 모듈과 수영장 등을 받치는 13m 크기의 대형 모듈을 반복해 배치하는 방식을 택했습니다. 크고작은 모듈의 조합을 통해 물길과 정원, 수영장은 물론 도서관·공연장·카페 같은 공간들을 입체적으로 담아냈습니다. 작은 단위에서 출발한 이 확장은 고립된 인프라 부지를 주변 도시 및 하천과 다시 연결하며, 한 방울의 물에서 시작된 파장이 도시 전반으로 퍼져나가는 공공 공간을 만듭니다.'],
   de:['Can a neglected urban retention basin be transformed into a place where people want to stay? This project aims to turn the Myeonmok Retention Basin—originally built for flood control—into a new urban hub by integrating a public swimming pool and community spaces. First, the concrete parking lot separating the residential area from Jungnangcheon Stream is removed to restore permeable soil and wetlands where rainwater can seep in. By naturally purifying and circulating the collected rainwater and stream water, the design lowers urban temperatures while maintaining the basin’s original flood-prevention function during heavy rainfall.',
    'To achieve this, the proposal adopts a repeatable layout combining 6.5m base modules that collect rainwater with 13m large modules that support structures like the swimming pool. Through the combination of large and small modules, waterways, gardens, and pools are three-dimensionally interwoven with programs such as a library, a performance hall, and cafes. Starting from a small unit, this expansion reconnects the isolated infrastructure site with the surrounding city and stream, creating a public space where a ripple started by a single drop of water spreads across the entire city.']},
- {no:'002',id:'above',t:'above all shared',type:'studio',place:'정동, 서울',yr:'',dir:'aas',
+ {no:'002',id:'above',t:'above all shared',type:'studio',place:'정동, 서울',yr:'2025',dir:'aas',
   wall:['aas/scene-8','aas/shina-2','aas/sketch-4','aas/gf','aas/scene-14','aas/md','aas/untitled-1','aas/sketch-9','aas/east-elev-crop','aas/p1015695'],
   flow:[{i:'aas/scene-8',w:'f'},{i:'aas/section',w:'f'},{i:'aas/site-plan',w:'l',at:'r'},
    {i:'aas/sketch-1',c:[1,7]},{i:'aas/sketch-2',c:[6,7],up:1},{i:'aas/sketch-3',c:[2,7]},
@@ -213,18 +215,20 @@ const P=[
    {i:'aas/axon',c:[2,6]},
    {floors:[['aas/east-elev-crop','East'],['aas/north-elev-crop','North'],['aas/south-elev-crop','South'],['aas/west-elev-crop','West']],c:[4,7]},
    {i:'aas/p1015695',w:'l',at:'r'}],
-  ko:[['프로그램','전망대, 공공 공간'],['위치','서울 정동'],['과정','설계 스튜디오 IV']],
-  en:[['Program','Viewing platforms, public space'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV']],
+  ko:[['프로그램','전망대, 공공 공간'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025']],
+  en:[['Program','Viewing platforms, public space'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','2025']],
   d:'정동의 역사 건물들 위로 전망대를 띄워, 담장 안에 있던 풍경을 모두가 나눠 보는 제안입니다.',
   de:'Shared viewing platforms raised above the historic buildings of Jeong-dong.'},
- {no:'003',id:'shells',t:'four shells',type:'structure',place:'ssdp i',yr:'',dir:'sd',
-  wall:['sd/photo-03','sd/photo-02'],
-  flow:[{i:'sd/photo-03',w:'f'},{i:'sd/photo-01',c:[1,7]},{i:'sd/photo-02',c:[8,5],up:1},{i:'sd/photo-04',c:[3,5]}],
-  ko:[['주제','쌍곡포물면(HP) 쉘'],['과정','SSDP I'],['지도','김세진 교수']],
-  en:[['Subject','Hyperbolic paraboloid shells'],['Course','SSDP I'],['Tutor','Prof. Sejin Kim']],
+ {no:'003',id:'shells',t:'four shells',type:'structure',place:'–',yr:'2026',dir:'sd',
+  wall:['sd/photo-03','sd/photo-02','sd/sketch-4'],
+  flow:[{i:'sd/photo-03',w:'f'},
+   {i:'sd/sketch-2',c:[1,5]},{i:'sd/sketch-1',c:[5,8],up:1},{i:'sd/sketch-3',c:[2,5]},{i:'sd/sketch-4',c:[8,5],up:1},
+   {i:'sd/photo-01',c:[1,7]},{i:'sd/photo-02',c:[8,5],up:1},{i:'sd/photo-04',c:[3,5]}],
+  ko:[['주제','쌍곡포물면(HP) 쉘'],['과정','구조디자인'],['지도','김세진'],['연도','2026']],
+  en:[['Subject','Hyperbolic paraboloid shells'],['Course','Structural Design'],['Tutor','Sejin Kim'],['Year','2026']],
   d:'Candela의 논리를 따라 쌍곡포물면 쉘을 설계했습니다. 네 장의 쉘을 점대칭으로 배치해 서로의 수평 추력을 상쇄하고, Rhino에서 Straight Sections Loft로 직선으로 생성되는 진짜 안티클라스틱 곡면을 만들었습니다.',
   de:'Four point-symmetric HP shells after Candela, each cancelling the others’ horizontal thrust.'},
- {no:'004',id:'dongjadong',t:'reclaimed dongja',type:'studio',place:'동자동, 서울',yr:'',dir:'djd',
+ {no:'004',id:'dongjadong',t:'reclaimed dongja',type:'studio',place:'동자동, 서울',yr:'2026',dir:'djd',
   wall:['djd/main-render','djd/photo-04','djd/system','djd/units','djd/scene-5','djd/p6027079'],
   flow:[{i:'djd/main-render',w:'f'},{i:'djd/on-the-site',w:'l',at:'r'},
    {i:'djd/section-terra',c:[3,8]},
@@ -232,8 +236,8 @@ const P=[
    {i:'djd/units',w:'f'},{i:'djd/unit',c:[2,7]},
    {i:'djd/photo-04',c:[1,7]},{i:'djd/photo-03',c:[9,4],up:1},{i:'djd/photo-01',c:[2,7]},{i:'djd/photo-02',c:[9,4],up:1},{i:'djd/p6027079',w:'f'},
    {i:'djd/scene-5',c:[1,7]},{i:'djd/scene-7',w:'f'},{i:'djd/indoor-material-named',w:'l',at:'r'}],
-  ko:[['프로그램','주거'],['위치','서울 동자동'],['과정','설계 스튜디오 V'],['지도','박상욱 교수']],
-  en:[['Program','Housing'],['Site','Dongja-dong, Seoul'],['Course','Design Studio V'],['Tutor','Prof. Park Sang-wook']],
+  ko:[['프로그램','모듈러, 주거'],['위치','서울 동자동'],['과정','설계 스튜디오 V'],['지도','박상욱'],['연도','2026']],
+  en:[['Program','Modular, housing'],['Site','Dongja-dong, Seoul'],['Course','Design Studio V'],['Tutor','Sangwook Park'],['Year','2026']],
   d:'철거에서 나온 재생 목재, 현장의 흙, 회수한 파사드 요소로 새 주거를 짓는 제안입니다. CLT, 재생 목재, 다짐 흙의 하이브리드 구조를 만들고, Grasshopper로 현수선 아치 형태의 1:1 슬래브 목업을 설계하고 제작했습니다.',
   de:'Housing built from what demolition leaves behind: reclaimed timber, site earth and salvaged facades, tested in a 1:1 catenary slab mock-up.'},
 {no:'005',id:'carossa',t:"ca' rossa",type:'competition',place:'lison, it',yr:'2026',dir:'lwn',
@@ -268,7 +272,8 @@ const P=[
 const MODE=['model','sketch','drawing'];
 const CAP={"site-plan": ["배치도", "Site plan"], "ground-floor-plan": ["지상층 평면도", "Ground floor plan"], "first-floor-plan": ["상부층 평면도", "First floor plan"], "s1": ["단면도 1", "Section 1"], "s2": ["단면도 2", "Section 2"], "hut": ["헛 구조", "Hut"], "gfp": ["지상층 평면도", "Ground floor plan"], "ugfp": ["상부층 평면도", "Upper ground floor plan"], "section": ["단면도", "Section"], "aas/site-plan": ["배치도", "Site plan"], "aas/section": ["단면도", "Section"], "aas/structure-axo": ["구조 액소노메트리", "Structure axonometry"], "aas/axon": ["액소노메트리", "Axonometry"], "bamboo/siteplan": ["배치도", "Site plan"], "bamboo/plans": ["평면도", "Plans"], "bamboo/section": ["단면도", "Section"], "bamboo/unit-axon": ["유닛 액소노메트리", "Unit axonometry"], "djd/units": ["평면도", "Plan"], "djd/unit": ["유닛 평면도", "Unit plans"], "djd/section-terra": ["단면 투시도", "Sectional perspective"]};
 /* real images: ratio, kind (0 view, 2 drawing, 3 diagram), caption */
-const IM={'djd/main-render':[1.446,0,'main render'],'djd/on-the-site':[1.499,0,'on the site'],'djd/p6027079':[1.333,0,'p6027079'],'djd/photo-01':[1.333,0,'photo 01'],'djd/photo-02':[0.750,0,'photo 02'],'djd/photo-03':[0.750,0,'photo 03'],'djd/photo-04':[1.333,0,'photo 04'],'djd/scene-5':[1.220,0,'scene 5'],'djd/scene-7':[2.245,0,'scene 7'],'djd/indoor-material-named':[1.320,0,'indoor material named'],'djd/section-terra':[1.000,0,'section terra'],'djd/system':[0.977,3,'system'],'djd/terra':[1.046,3,'terra'],'djd/tension':[4.380,2,'tension'],'djd/unit':[1.364,2,'unit'],'djd/units':[2.102,2,'units'],'sd/photo-01':[1.333,0,'photo 01'],'sd/photo-02':[0.750,0,'photo 02'],'sd/photo-03':[1.333,0,'photo 03'],'sd/photo-04':[0.750,0,'photo 04'],'aas/east-elev-crop':[1.000,0,'east elev crop'],'aas/north-elev-crop':[1.000,0,'north elev crop'],'aas/south-elev-crop':[1.000,0,'south elev crop'],'aas/west-elev-crop':[1.000,0,'west elev crop'],'aas/kakao-1':[0.750,0,'kakao 1'],'aas/kakao-2':[0.750,0,'kakao 2'],'aas/p1015695':[1.333,0,'p1015695'],
+const IM={'sd/sketch-1':[1.590,1,'sketch 1'],'sd/sketch-2':[0.640,1,'sketch 2'],'sd/sketch-3':[0.622,1,'sketch 3'],'sd/sketch-4':[0.705,1,'sketch 4'],
+ 'djd/main-render':[1.446,0,'main render'],'djd/on-the-site':[1.499,0,'on the site'],'djd/p6027079':[1.333,0,'p6027079'],'djd/photo-01':[1.333,0,'photo 01'],'djd/photo-02':[0.750,0,'photo 02'],'djd/photo-03':[0.750,0,'photo 03'],'djd/photo-04':[1.333,0,'photo 04'],'djd/scene-5':[1.220,0,'scene 5'],'djd/scene-7':[2.245,0,'scene 7'],'djd/indoor-material-named':[1.320,0,'indoor material named'],'djd/section-terra':[1.000,0,'section terra'],'djd/system':[0.977,3,'system'],'djd/terra':[1.046,3,'terra'],'djd/tension':[4.380,2,'tension'],'djd/unit':[1.364,2,'unit'],'djd/units':[2.102,2,'units'],'sd/photo-01':[1.333,0,'photo 01'],'sd/photo-02':[0.750,0,'photo 02'],'sd/photo-03':[1.333,0,'photo 03'],'sd/photo-04':[0.750,0,'photo 04'],'aas/east-elev-crop':[1.000,0,'east elev crop'],'aas/north-elev-crop':[1.000,0,'north elev crop'],'aas/south-elev-crop':[1.000,0,'south elev crop'],'aas/west-elev-crop':[1.000,0,'west elev crop'],'aas/kakao-1':[0.750,0,'kakao 1'],'aas/kakao-2':[0.750,0,'kakao 2'],'aas/p1015695':[1.333,0,'p1015695'],
  'bamboo/photo-01':[0.706,1,'photo 01'],'bamboo/photo-02':[0.673,1,'photo 02'],'bamboo/photo-03':[0.654,1,'photo 03'],'bamboo/photo-04':[0.655,1,'photo 04'],'bamboo/photo-05':[0.669,1,'photo 05'],'bamboo/photo-06':[0.673,1,'photo 06'],'bamboo/photo-07':[0.645,1,'photo 07'],'bamboo/photo-08':[0.675,1,'photo 08'],'bamboo/photo-09':[0.661,1,'photo 09'],'bamboo/artboard-1':[0.860,3,'artboard 1'],'bamboo/artboard-2':[0.376,3,'artboard 2'],'bamboo/artboard-3':[0.640,3,'artboard 3'],'bamboo/artboard-4':[0.880,3,'artboard 4'],'bamboo/artboard-5':[1.256,3,'artboard 5'],'bamboo/artboard-6':[1.526,3,'artboard 6'],'bamboo/artboard-7':[0.846,3,'artboard 7'],'bamboo/plans':[0.706,2,'plans'],'bamboo/section':[0.706,2,'section'],'bamboo/siteplan':[0.706,2,'siteplan'],'bamboo/unit-axon':[1.029,2,'unit axon'],
  'aas/scene-1':[1.777,0,'view'],'aas/scene-14':[1.777,0,'view'],'aas/scene-21':[2.245,0,'view'],'aas/scene-8':[1.779,0,'view'],'aas/madang':[2.245,0,'view'],'aas/untitled-1':[1.792,0,'view'],'aas/gen-1':[2.357,0,'view'],'aas/gen-2':[1.792,0,'view'],'aas/gen-3':[1.339,0,'view'],
  'aas/1f':[1.414, 2, "1f"],
