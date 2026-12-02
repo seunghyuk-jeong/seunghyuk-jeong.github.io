@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정승혁 아카이브</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +15,7 @@
    COLOUR white and black only; a single blue for the hovered line (Min Workshop's link blue)
    TYPE   Inter Tight + Noto Sans KR, one size for everything, bigger only nowhere
    LAYOUT fixed text index left, collage right; project = bilingual info block + stacked images + fixed prev/up/next bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#e8e8e5);--mute:light-dark(#8c8c88,#7f7f7a);--line:light-dark(#ececea,#262624);--ph:light-dark(#f2f2f0,#1b1b1a);--hi:light-dark(#2f3bdb,#8d96ff)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#8c8c88;--line:#ececea;--ph:#f2f2f0;--hi:#2f3bdb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 'Inter Tight','Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -196,8 +195,8 @@ const P=[
   de:['Can a neglected urban retention basin be transformed into a place where people want to stay? This project aims to turn the Myeonmok Retention Basin—originally built for flood control—into a new urban hub by integrating a public swimming pool and community spaces. First, the concrete parking lot separating the residential area from Jungnangcheon Stream is removed to restore permeable soil and wetlands where rainwater can seep in. By naturally purifying and circulating the collected rainwater and stream water, the design lowers urban temperatures while maintaining the basin’s original flood-prevention function during heavy rainfall.',
    'To achieve this, the proposal adopts a repeatable layout combining 6.5m base modules that collect rainwater with 13m large modules that support structures like the swimming pool. Through the combination of large and small modules, waterways, gardens, and pools are three-dimensionally interwoven with programs such as a library, a performance hall, and cafes. Starting from a small unit, this expansion reconnects the isolated infrastructure site with the surrounding city and stream, creating a public space where a ripple started by a single drop of water spreads across the entire city.']},
  {no:'002',id:'above',t:'above all shared',type:'studio',place:'정동, 서울',yr:'',dir:'aas',
-  wall:['aas/section','aas/shina-2','aas/sketch-4','aas/gf','aas/concept-1','aas/md','aas/sketch-9'],
-  flow:[{i:'aas/section',w:'f'},{i:'aas/site-plan',w:'l',at:'r'},
+  wall:['aas/scene-8','aas/shina-2','aas/sketch-4','aas/gf','aas/scene-14','aas/md','aas/untitled-1','aas/sketch-9'],
+  flow:[{i:'aas/scene-8',w:'f'},{i:'aas/section',w:'f'},{i:'aas/site-plan',w:'l',at:'r'},
    {i:'aas/sketch-1',c:[1,7]},{i:'aas/sketch-2',c:[6,7],up:1},{i:'aas/sketch-3',c:[2,7]},
    {floors:[['aas/shina-1','01'],['aas/shina-2','02'],['aas/shina-3','03'],['aas/shina-4','04']],c:[4,6]},
    {i:'aas/concept-1',c:[1,6]},{i:'aas/concept-4',c:[7,6],up:1},
@@ -207,6 +206,9 @@ const P=[
    {i:'aas/sketch-10',c:[6,7]},
    {floors:[['aas/md','Middle deck'],['aas/upper-deck','Upper deck']],w:'f',cap:['평면도','Floor plans']},
    {i:'aas/sketch-8',c:[1,7]},{i:'aas/sketch-9',c:[6,7],up:1},
+   {i:'aas/scene-1',w:'f'},{i:'aas/scene-14',w:'l',at:'r'},{i:'aas/scene-21',w:'f'},
+   {i:'aas/madang',w:'f'},{i:'aas/gen-2',w:'l',at:'r'},{i:'aas/untitled-1',w:'f'},
+   {i:'aas/gen-1',w:'f'},{i:'aas/gen-3',c:[7,6]},
    {i:'aas/double-skin',c:[1,6]},{i:'aas/axon',c:[6,6]}],
   ko:[['프로그램','전망대, 공공 공간'],['위치','서울 정동'],['과정','설계 스튜디오 IV']],
   en:[['Program','Viewing platforms, public space'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV']],
@@ -237,16 +239,26 @@ const P=[
    '이를 바탕으로 프로젝트는 유적을 기념비화하는 대신 기존 건축 언어를 반전시킨 새로운 전시 건물을 배치하고, 상부 플랫폼을 통해 옛 와이너리를 거리를 두고 관찰하게 함으로써 기억을 환기합니다. 또한 절제된 형태의 객실과 현대식 지붕을 더해 기존 경관과 조화를 이루며, 동선의 끝에서는 유적의 두꺼운 벽을 통과해 실제 와인 양조가 다시 이루어지는 공간으로 이어집니다. 결국 이 작업은 와이너리를 단순히 재건하는 것이 아니라, 절제를 통해 역사가 과거의 박제된 이미지가 아닌 일상 속 살아있는 존재로 지속되게 하는 기억의 풍경을 만드는 데 목적이 있습니다.'],
   de:['Located in the rural settlement of Lison on the eastern edge of the Venetian plain, this project addresses the abandoned winery Ca’ Rossa by seeking a careful balance between preservation and transformation, avoiding both over-restoration and mere nostalgia. Reading the remaining fragments where weathering and vegetation overlap, the design establishes two spatial directions: the Axis of History, which connects former production spaces to a large vaulted volume, and the Axis of Nature, which emerges from a plant-reclaimed loggia. These axes meet at a central courtyard that serves as a transition point between ruin and contemporary intervention.',
    'Rather than monumentalizing the ruins with a heroic gesture, the proposal introduces a new exhibition building that inverts the existing architectural language and allows visitors to observe the old winery from an upper platform. Restrained guest rooms and an understated contemporary roof extend the historic lines into the vineyards, while at the end of the route, visitors re-enter through the thick historic walls where winemaking directly resumes. Ultimately, the project is not about rebuilding a winery, but about using architectural restraint to preserve the possibility of memory—allowing history to remain an active presence within everyday life rather than a frozen image of the past.']},
- {no:'006',id:'bamboo',t:'bamboo umbrella',type:'studio',place:'lau fau shan, hk',yr:'2026',
+ {no:'006',id:'bamboo',t:'bamboo umbrella',type:'studio',place:'lau fau shan, hk',yr:'2026',dir:'bamboo',
+  wall:['bamboo/section','bamboo/photo-06','bamboo/artboard-5','bamboo/unit-axon','bamboo/photo-07','bamboo/artboard-2','bamboo/plans'],
+  flow:[{i:'bamboo/siteplan',c:[3,8]},
+   {i:'bamboo/photo-01',c:[1,5]},{i:'bamboo/photo-02',c:[7,5],up:1},{i:'bamboo/photo-03',c:[2,5]},{i:'bamboo/photo-04',c:[8,5],up:1},
+   {i:'bamboo/photo-05',c:[1,5]},{i:'bamboo/photo-06',c:[7,5],up:1},{i:'bamboo/photo-07',c:[2,5]},{i:'bamboo/photo-08',c:[8,5],up:1},{i:'bamboo/photo-09',c:[3,5]},
+   {i:'bamboo/artboard-1',c:[1,7]},{i:'bamboo/artboard-2',c:[9,3],up:1},{i:'bamboo/artboard-3',c:[2,6]},{i:'bamboo/artboard-4',c:[6,7],up:1},
+   {i:'bamboo/artboard-5',c:[1,8]},{i:'bamboo/artboard-6',c:[4,9]},{i:'bamboo/artboard-7',c:[2,7]},
+   {p:1},
+   {i:'bamboo/plans',c:[3,8]},{i:'bamboo/section',c:[3,8]},{i:'bamboo/unit-axon',c:[6,7]}],
   ko:[['프로그램','주거, 대나무 구조 시스템'],['위치','홍콩 Lau Fau Shan'],['과정','HKU 설계 스튜디오'],['연도','2026']],
   en:[['Program','Housing, bamboo structural system'],['Site','Lau Fau Shan, Hong Kong'],['Course','HKU design studio'],['Year','2026']],
   d:'굴 양식 마을 Lau Fau Shan에서, 건물 한 채가 아니라 반복할 수 있는 구조 시스템을 설계했습니다. 대나무 다발을 이중 링으로 묶은 사선 기둥이 층마다 끊기며 방사형 리브로 펼쳐져 우산을 이루고, 우산 한두 개가 한 세대가 됩니다.',
   de:'A repeatable system rather than a building: bundled bamboo columns open into radial ribs, and one or two umbrellas make a home.'}
 ];
 const MODE=['model','sketch','drawing'];
-const CAP={"site-plan": ["배치도", "Site plan"], "ground-floor-plan": ["지상층 평면도", "Ground floor plan"], "first-floor-plan": ["상부층 평면도", "First floor plan"], "s1": ["단면도 1", "Section 1"], "s2": ["단면도 2", "Section 2"], "hut": ["헛 구조", "Hut"], "gfp": ["지상층 평면도", "Ground floor plan"], "ugfp": ["상부층 평면도", "Upper ground floor plan"], "section": ["단면도", "Section"], "aas/site-plan": ["배치도", "Site plan"], "aas/section": ["단면도", "Section"], "aas/structure-axo": ["구조 액소노메트리", "Structure axonometry"], "aas/axon": ["액소노메트리", "Axonometry"]};
+const CAP={"site-plan": ["배치도", "Site plan"], "ground-floor-plan": ["지상층 평면도", "Ground floor plan"], "first-floor-plan": ["상부층 평면도", "First floor plan"], "s1": ["단면도 1", "Section 1"], "s2": ["단면도 2", "Section 2"], "hut": ["헛 구조", "Hut"], "gfp": ["지상층 평면도", "Ground floor plan"], "ugfp": ["상부층 평면도", "Upper ground floor plan"], "section": ["단면도", "Section"], "aas/site-plan": ["배치도", "Site plan"], "aas/section": ["단면도", "Section"], "aas/structure-axo": ["구조 액소노메트리", "Structure axonometry"], "aas/axon": ["액소노메트리", "Axonometry"], "bamboo/siteplan": ["배치도", "Site plan"], "bamboo/plans": ["평면도", "Plans"], "bamboo/section": ["단면도", "Section"], "bamboo/unit-axon": ["유닛 액소노메트리", "Unit axonometry"]};
 /* real images: ratio, kind (0 view, 2 drawing, 3 diagram), caption */
-const IM={'aas/1f':[1.414, 2, "1f"],
+const IM={'bamboo/photo-01':[0.706,1,'photo 01'],'bamboo/photo-02':[0.673,1,'photo 02'],'bamboo/photo-03':[0.654,1,'photo 03'],'bamboo/photo-04':[0.655,1,'photo 04'],'bamboo/photo-05':[0.669,1,'photo 05'],'bamboo/photo-06':[0.673,1,'photo 06'],'bamboo/photo-07':[0.645,1,'photo 07'],'bamboo/photo-08':[0.675,1,'photo 08'],'bamboo/photo-09':[0.661,1,'photo 09'],'bamboo/artboard-1':[0.860,3,'artboard 1'],'bamboo/artboard-2':[0.376,3,'artboard 2'],'bamboo/artboard-3':[0.640,3,'artboard 3'],'bamboo/artboard-4':[0.880,3,'artboard 4'],'bamboo/artboard-5':[1.256,3,'artboard 5'],'bamboo/artboard-6':[1.526,3,'artboard 6'],'bamboo/artboard-7':[0.846,3,'artboard 7'],'bamboo/plans':[0.706,2,'plans'],'bamboo/section':[0.706,2,'section'],'bamboo/siteplan':[0.706,2,'siteplan'],'bamboo/unit-axon':[1.029,2,'unit axon'],
+ 'aas/scene-1':[1.777,0,'view'],'aas/scene-14':[1.777,0,'view'],'aas/scene-21':[2.245,0,'view'],'aas/scene-8':[1.779,0,'view'],'aas/madang':[2.245,0,'view'],'aas/untitled-1':[1.792,0,'view'],'aas/gen-1':[2.357,0,'view'],'aas/gen-2':[1.792,0,'view'],'aas/gen-3':[1.339,0,'view'],
+ 'aas/1f':[1.414, 2, "1f"],
  'aas/2f':[1.414, 2, "2f"],
  'aas/3f':[1.414, 2, "3f"],
  'aas/4f':[1.414, 2, "4f"],
