@@ -102,6 +102,10 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .ab ul{list-style:none;margin:0;padding:0}
 .ab li{padding:1px 0}
 .ab .m{color:var(--mute);margin:0 0 6px}
+.ab .ct li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.ab .ct span{color:var(--mute)}
+.ab .ct a{overflow-wrap:anywhere}
+.ab .ct a:hover{color:var(--hi)}
 @media(min-width:1400px){.app{grid-template-columns:480px minmax(0,1fr)}.bar{left:480px}}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
@@ -140,9 +144,9 @@ input{cursor:text !important}
 
 <div class="app">
   <aside class="idx">
-    <a class="me" href="#" id="home">정승혁 <span>jeong seung-hyeok</span><br><span>architecture, korea university / hku</span></a>
+    <a class="me" href="#" id="home">정승혁 <span>jeong seunghyuk</span><br><span>architecture, korea university / hku</span></a>
     <ol class="list" id="list"></ol>
-    <div class="foot"><a href="#about" id="abl">about</a><span>hello@example.com</span><span class="mute">instagram</span></div>
+    <nav class="foot" aria-label="섹션"><a href="#drawings" data-sec="drawings">drawings</a><a href="#sketches" data-sec="sketches">sketches</a><a href="#models" data-sec="models">models</a><a href="#about" id="abl">about</a></nav>
   </aside>
 
   <main class="right">
@@ -153,11 +157,11 @@ input{cursor:text !important}
     <section class="pg ab" id="v-about" aria-label="소개">
       <p>정승혁. 고려대학교 건축학과(5년제) 21학번, 2026년 홍콩대학교 교환학생.</p>
       <p>손으로 먼저 생각합니다. 스케치로 시작해 모형으로 확인하고, 도면으로 정리합니다. 철거 현장의 목재와 흙, 대나무처럼 그 땅에서 나오는 재료로 반복 가능한 구조 시스템을 만드는 데 관심이 있습니다.</p>
-      <p style="color:var(--mute)">Jeong Seung-hyeok studies architecture at Korea University and is on exchange at the University of Hong Kong in 2026. He works by hand first: sketch, model, then drawing.</p>
+      <p style="color:var(--mute)">Jeong Seunghyuk studies architecture at Korea University and is on exchange at the University of Hong Kong in 2026. He works by hand first: sketch, model, then drawing.</p>
       <div class="cols">
         <div><p class="m">writing</p><ul><li>거의격월간 몰라도되는데, 편집 동아리</li><li>jane jacobs 4–6장, arch401 발표</li><li>photographing, hku 리뷰 카드</li></ul></div>
         <div><p class="m">tools</p><ul><li>hand sketch, models</li><li>rhino, grasshopper</li><li>indesign</li></ul></div>
-        <div><p class="m">contact</p><ul><li>hello@example.com</li><li>instagram</li></ul><p class="m" style="margin-top:8px">연락처는 예시예요. 실제 주소로 바꿔 주세요.</p></div>
+        <div><p class="m">contact</p><ul class="ct"><li><span>mail</span><a href="mailto:seunghyuk01@korea.ac.kr">seunghyuk01@korea.ac.kr</a></li><li><span>instagram</span><a href="https://www.instagram.com/seunghyuk.jeong/" target="_blank" rel="noopener">@seunghyuk.jeong</a></li></ul></div>
       </div>
     </section>
   </main>
@@ -249,8 +253,8 @@ const P=[
    {i:'ground-floor-plan',w:'f'},{i:'first-floor-plan',w:'l'},
    {i:'s1',w:'f'},{i:'s2',w:'l',at:'r'},
    {i:'v1',w:'l'},{i:'v2',w:'l',at:'r'},{i:'hut',w:'m',at:'c'},{i:'v3',w:'f'},{i:'v4',w:'l'},{i:'v5',w:'l',at:'r'}],
-  ko:[['프로그램','용도 전환, 와이너리, 숙박'],['위치','이탈리아 리손'],['유형','국제 공모전'],['결과','Honourable Mention'],['팀','Seunghyeok Jeong, Sirui Cheng, Hyeonuk Seo'],['연도','2026']],
-  en:[['Program','Adaptive reuse, winery, hospitality'],['Site','Lison, Italy'],['Type','International competition'],['Result','Honourable Mention'],['Team','Seunghyeok Jeong, Sirui Cheng, Hyeonuk Seo'],['Year','2026']],
+  ko:[['프로그램','용도 전환, 와이너리, 숙박'],['위치','이탈리아 리손'],['유형','국제 공모전'],['결과','Honourable Mention'],['팀','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['연도','2026']],
+  en:[['Program','Adaptive reuse, winery, hospitality'],['Site','Lison, Italy'],['Type','International competition'],['Result','Honourable Mention'],['Team','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['Year','2026']],
   d:['이 프로젝트는 이탈리아 베네치아 평원 동쪽 끝 리손(Lison) 지역에 방치된 옛 와이너리 \'카 로사(Ca’ Rossa)\'를 과도하게 복원하거나 단순한 향수의 대상으로 삼지 않고, 보존과 변형 사이의 섬세한 균형을 모색합니다. 지붕이 사라진 채 식물이 자라난 유적에서 과거 생산 공간과 대볼트 공간을 잇는 \'역사의 축\'과 식물이 뒤덮은 로지아에서 시작하는 \'자연의 축\'이라는 두 가지 방향성을 도출하고, 중앙 안뜰을 폐허와 건축적 개입이 만나는 전환점으로 삼습니다.',
    '이를 바탕으로 프로젝트는 유적을 기념비화하는 대신 기존 건축 언어를 반전시킨 새로운 전시 건물을 배치하고, 상부 플랫폼을 통해 옛 와이너리를 거리를 두고 관찰하게 함으로써 기억을 환기합니다. 또한 절제된 형태의 객실과 현대식 지붕을 더해 기존 경관과 조화를 이루며, 동선의 끝에서는 유적의 두꺼운 벽을 통과해 실제 와인 양조가 다시 이루어지는 공간으로 이어집니다. 결국 이 작업은 와이너리를 단순히 재건하는 것이 아니라, 절제를 통해 역사가 과거의 박제된 이미지가 아닌 일상 속 살아있는 존재로 지속되게 하는 기억의 풍경을 만드는 데 목적이 있습니다.'],
   de:['Located in the rural settlement of Lison on the eastern edge of the Venetian plain, this project addresses the abandoned winery Ca’ Rossa by seeking a careful balance between preservation and transformation, avoiding both over-restoration and mere nostalgia. Reading the remaining fragments where weathering and vegetation overlap, the design establishes two spatial directions: the Axis of History, which connects former production spaces to a large vaulted volume, and the Axis of Nature, which emerges from a plant-reclaimed loggia. These axes meet at a central courtyard that serves as a transition point between ruin and contemporary intervention.',
@@ -269,11 +273,11 @@ const P=[
   d:'굴 양식 마을 Lau Fau Shan에서, 건물 한 채가 아니라 반복할 수 있는 구조 시스템을 설계했습니다. 대나무 다발을 이중 링으로 묶은 사선 기둥이 층마다 끊기며 방사형 리브로 펼쳐져 우산을 이루고, 우산 한두 개가 한 세대가 됩니다.',
   de:'A repeatable system rather than a building: bundled bamboo columns open into radial ribs, and one or two umbrellas make a home.'}
 ];
-const MODE=['model','sketch','drawing'];
+const MODE=['model','sketch','drawing','diagram','model'];
 const CAP={"site-plan": ["배치도", "Site plan"], "ground-floor-plan": ["지상층 평면도", "Ground floor plan"], "first-floor-plan": ["상부층 평면도", "First floor plan"], "s1": ["단면도 1", "Section 1"], "s2": ["단면도 2", "Section 2"], "hut": ["헛 구조", "Hut"], "gfp": ["지상층 평면도", "Ground floor plan"], "ugfp": ["상부층 평면도", "Upper ground floor plan"], "section": ["단면도", "Section"], "aas/site-plan": ["배치도", "Site plan"], "aas/section": ["단면도", "Section"], "aas/structure-axo": ["구조 액소노메트리", "Structure axonometry"], "aas/axon": ["액소노메트리", "Axonometry"], "bamboo/siteplan": ["배치도", "Site plan"], "bamboo/plans": ["평면도", "Plans"], "bamboo/section": ["단면도", "Section"], "bamboo/unit-axon": ["유닛 액소노메트리", "Unit axonometry"], "djd/units": ["평면도", "Plan"], "djd/unit": ["유닛 평면도", "Unit plans"], "djd/section-terra": ["단면 투시도", "Sectional perspective"]};
 /* real images: ratio, kind (0 view, 2 drawing, 3 diagram), caption */
 const IM={'sd/sketch-1':[1.590,1,'sketch 1'],'sd/sketch-2':[0.640,1,'sketch 2'],'sd/sketch-3':[0.622,1,'sketch 3'],'sd/sketch-4':[0.705,1,'sketch 4'],
- 'djd/main-render':[1.446,0,'main render'],'djd/on-the-site':[1.499,0,'on the site'],'djd/p6027079':[1.333,0,'p6027079'],'djd/photo-01':[1.333,0,'photo 01'],'djd/photo-02':[0.750,0,'photo 02'],'djd/photo-03':[0.750,0,'photo 03'],'djd/photo-04':[1.333,0,'photo 04'],'djd/scene-5':[1.220,0,'scene 5'],'djd/scene-7':[2.245,0,'scene 7'],'djd/indoor-material-named':[1.320,0,'indoor material named'],'djd/section-terra':[1.000,0,'section terra'],'djd/system':[0.977,3,'system'],'djd/terra':[1.046,3,'terra'],'djd/tension':[4.380,2,'tension'],'djd/unit':[1.364,2,'unit'],'djd/units':[2.102,2,'units'],'sd/photo-01':[1.333,0,'photo 01'],'sd/photo-02':[0.750,0,'photo 02'],'sd/photo-03':[1.333,0,'photo 03'],'sd/photo-04':[0.750,0,'photo 04'],'aas/east-elev-crop':[1.000,0,'east elev crop'],'aas/north-elev-crop':[1.000,0,'north elev crop'],'aas/south-elev-crop':[1.000,0,'south elev crop'],'aas/west-elev-crop':[1.000,0,'west elev crop'],'aas/kakao-1':[0.750,0,'kakao 1'],'aas/kakao-2':[0.750,0,'kakao 2'],'aas/p1015695':[1.333,0,'p1015695'],
+ 'djd/main-render':[1.446,0,'main render'],'djd/on-the-site':[1.499,0,'on the site'],'djd/p6027079':[1.333,4,'model'],'djd/photo-01':[1.333,4,'model'],'djd/photo-02':[0.750,4,'model'],'djd/photo-03':[0.750,4,'model'],'djd/photo-04':[1.333,4,'model'],'djd/scene-5':[1.220,0,'scene 5'],'djd/scene-7':[2.245,0,'scene 7'],'djd/indoor-material-named':[1.320,0,'indoor material named'],'djd/section-terra':[1.000,0,'section terra'],'djd/system':[0.977,3,'system'],'djd/terra':[1.046,3,'terra'],'djd/tension':[4.380,2,'tension'],'djd/unit':[1.364,2,'unit'],'djd/units':[2.102,2,'units'],'sd/photo-01':[1.333,4,'model'],'sd/photo-02':[0.750,4,'model'],'sd/photo-03':[1.333,4,'model'],'sd/photo-04':[0.750,4,'model'],'aas/east-elev-crop':[1.000,4,'model'],'aas/north-elev-crop':[1.000,4,'model'],'aas/south-elev-crop':[1.000,4,'model'],'aas/west-elev-crop':[1.000,4,'model'],'aas/kakao-1':[0.750,4,'model'],'aas/kakao-2':[0.750,4,'model'],'aas/p1015695':[1.333,4,'model'],
  'bamboo/photo-01':[0.706,1,'photo 01'],'bamboo/photo-02':[0.673,1,'photo 02'],'bamboo/photo-03':[0.654,1,'photo 03'],'bamboo/photo-04':[0.655,1,'photo 04'],'bamboo/photo-05':[0.669,1,'photo 05'],'bamboo/photo-06':[0.673,1,'photo 06'],'bamboo/photo-07':[0.645,1,'photo 07'],'bamboo/photo-08':[0.675,1,'photo 08'],'bamboo/photo-09':[0.661,1,'photo 09'],'bamboo/artboard-1':[0.860,3,'artboard 1'],'bamboo/artboard-2':[0.376,3,'artboard 2'],'bamboo/artboard-3':[0.640,3,'artboard 3'],'bamboo/artboard-4':[0.880,3,'artboard 4'],'bamboo/artboard-5':[1.256,3,'artboard 5'],'bamboo/artboard-6':[1.526,3,'artboard 6'],'bamboo/artboard-7':[0.846,3,'artboard 7'],'bamboo/plans':[0.706,2,'plans'],'bamboo/section':[0.706,2,'section'],'bamboo/siteplan':[0.706,2,'siteplan'],'bamboo/unit-axon':[1.029,2,'unit axon'],
  'aas/scene-1':[1.777,0,'view'],'aas/scene-14':[1.777,0,'view'],'aas/scene-21':[2.245,0,'view'],'aas/scene-8':[1.779,0,'view'],'aas/madang':[2.245,0,'view'],'aas/untitled-1':[1.792,0,'view'],'aas/gen-1':[2.357,0,'view'],'aas/gen-2':[1.792,0,'view'],'aas/gen-3':[1.339,0,'view'],
  'aas/1f':[1.414, 2, "1f"],
@@ -375,11 +379,15 @@ function art(id,m,ar,v){
 /* tiles: five per project, mixed media and proportions */
 const ARS=[1.33,.75,1,1.5,.8,1.25,.7];
 const srcOf=(dir,f,sm)=>{const [d,n]=f.includes('/')?f.split('/'):[dir,f];return `images/${d}/${sm?'sm/':''}${n}.jpg`};
-const T=[];P.forEach((p,k)=>{if(p.wall)p.wall.forEach((f,n)=>{const it=IM[f];T.push({k,m:it[1],n,ar:it[0],src:srcOf(p.dir,f,1),lab:it[2],x:0,y:0,w:0,h:0})});
- else [0,1,2,1,0].forEach((m,n)=>T.push({k,m,n,ar:m===2?1.414:ARS[(k*3+n*2)%ARS.length],x:0,y:0,w:0,h:0}))});
+const T=[];const SEC={drawings:[2,3],sketches:[1],models:[4]};let sec=null;
+function usedKeys(p){const out=[];(p.flow||[]).forEach(b=>{if(typeof b==='string')out.push(b);else if(b.i!=null&&typeof b.i==='string')out.push(b.i);else if(b.row)out.push(...b.row);else if(b.floors)out.push(...b.floors.map(x=>x[0]))});return out}
+function fillT(){T.length=0;if(sec){P.forEach((p,k)=>usedKeys(p).forEach((f,n)=>{const it=IM[f];if(it&&SEC[sec].includes(it[1]))T.push({k,m:it[1],n,ar:it[0],src:srcOf(p.dir,f,1),lab:it[2],x:0,y:0,w:0,h:0})}));return}
+P.forEach((p,k)=>{if(p.wall)p.wall.forEach((f,n)=>{const it=IM[f];T.push({k,m:it[1],n,ar:it[0],src:srcOf(p.dir,f,1),lab:it[2],x:0,y:0,w:0,h:0})});
+ else [0,1,2,1,0].forEach((m,n)=>T.push({k,m,n,ar:m===2?1.414:ARS[(k*3+n*2)%ARS.length],x:0,y:0,w:0,h:0}))})}
+fillT();
 const lab=t=>t.lab||MODE[t.m];
 const key=t=>t.k+'-'+t.n;
-const media=t=>t.src?`<img alt="" loading="lazy" src="${t.src}">`:IMG[key(t)]?`<img alt="" src="${IMG[key(t)]}">`:art(P[t.k].id,t.m,t.ar,t.n+t.k);
+const media=t=>t.src?`<img alt="" loading="lazy" src="${t.src}" onerror="this.onerror=null;this.src=this.src.replace('/sm/','/')">`:IMG[key(t)]?`<img alt="" src="${IMG[key(t)]}">`:art(P[t.k].id,t.m,t.ar,t.n+t.k);
 
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 let order=T.map((t,i)=>i);
@@ -387,8 +395,10 @@ function shuffleOrder(){for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd
 shuffleOrder();
 
 const wall=document.getElementById('wall');
-wall.innerHTML=T.map((t,i)=>`<button type="button" class="tile" data-i="${i}" aria-label="${P[t.k].no} ${P[t.k].t}, ${lab(t)}">${media(t)}</button>`).join('');
-const els=[...wall.children];
+let els=[];
+function drawWall(){wall.innerHTML=T.map((t,i)=>`<button type="button" class="tile" data-i="${i}" aria-label="${P[t.k].no} ${P[t.k].t}, ${lab(t)}">${media(t)}</button>`).join('');els=[...wall.children]}
+drawWall();
+function setSec(s2){if(s2===sec)return;sec=s2;fillT();order=T.map((t,i)=>i);shuffleOrder();drawWall();pack(false)}
 
 function pack(anim){
  const W=wall.clientWidth;if(!W)return;
@@ -427,7 +437,7 @@ wall.addEventListener('mousemove',e=>{const b=e.target.closest('.tile');if(!b){t
 wall.addEventListener('mouseleave',()=>{tip.style.display='none';hover=-1;vis();L.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.k===cur))});
 wall.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){tip.style.display='none';location.hash='p-'+P[T[+b.dataset.i].k].no}});
 
-document.getElementById('shuffle').onclick=()=>{if(location.hash)location.hash='';shuffleOrder();pack(true)};
+document.getElementById('shuffle').onclick=()=>{if(/^#(p-|about)/.test(location.hash))location.hash='';shuffleOrder();pack(true)};
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();vis()});
 
 /* project page */
@@ -519,12 +529,14 @@ addEventListener('resize',()=>{if(!lb.hidden)lbShow()});
 function route(){
  lb.hidden=true;
  const h=location.hash.slice(1);let v='wall';cur=-1;
+ setSec(SEC[h]?h:null);
  if(h==='about')v='about';
  else if(h.startsWith('p-')){const k=P.findIndex(p=>'p-'+p.no===h);if(k>=0){cur=k;v='proj';proj(k)}}
  document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  bar.classList.toggle('on',v==='proj');
  document.getElementById('ctl').style.display=v==='wall'?'':'none';
  document.getElementById('abl').toggleAttribute('aria-current',v==='about');
+ document.querySelectorAll('.foot a[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===sec&&v==='wall'));
  hover=-1;list();vis();
  if(v==='wall')pack(false);
  if(v!=='wall'||innerWidth>820)scrollTo(0,v==='wall'?0:(innerWidth<=820?document.querySelector('.right').offsetTop:0));
