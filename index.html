@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>정승혁 아카이브</title>
+<title>정승혁 jeong, seunghyuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
@@ -32,14 +32,21 @@ button,input{font:inherit;color:inherit}
 .sw:focus-visible{outline:1px dotted var(--mute)}
 .lampset{position:relative}
 .sw{touch-action:none;user-select:none;-webkit-user-select:none}
-.memo{position:absolute;z-index:5;width:15px;height:20px;padding:0;border:0;background:#fff36b;box-shadow:0 0 0 1px #e8d94a inset;font:inherit;font-size:12px;line-height:1.45;text-align:left;color:var(--ink);overflow:hidden;transition:width .2s,height .2s;animation:memoIn .35s ease-out}
+.memo{position:absolute;z-index:5;width:15px;height:20px;padding:0;border:0;background:#fff36b;box-shadow:0 0 0 1px #e8d94a inset;font:inherit;font-size:12px;line-height:1.45;text-align:left;color:var(--ink);overflow:hidden}
 .memo[hidden]{display:none}
+.sorry{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55)}
+.sorry[hidden]{display:none}
+.sorry figure{margin:0;position:relative;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.12)}
+.sorry figure{--w:min(340px,78vw);width:var(--w)}
+.sorry img{display:block;width:100%;height:auto}
+.sorry .clk{position:absolute;left:63.2%;top:82%;width:29.5%;height:8.8%;display:flex;align-items:center;justify-content:center;background:#fcfcfc;font:700 calc(var(--w)*.093)/1 Arial,Helvetica,sans-serif;letter-spacing:-.01em;color:#000;font-variant-numeric:tabular-nums}
+.sorry button{position:absolute;top:4px;right:6px;border:0;background:none;font:inherit;font-size:18px;line-height:1;padding:4px 6px;color:var(--ink)}
+
 .memo .memo-t{display:none}
 .memo.open{width:210px;height:auto;padding:9px 10px 10px;transform:translateY(calc(-100% + 20px))}
 .memo.open .memo-t{display:block}
 .memo b{font-weight:500}
 .memo em{display:block;font-style:normal;color:#6b6a55;margin-top:6px}
-@keyframes memoIn{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 
 .sw{display:block;padding:0;border:0;background:none;width:67px;margin:auto 0 18px calc(-1*max(1.4vw,14px));-webkit-tap-highlight-color:transparent}
 .sw svg{display:block;width:100%;height:auto}
@@ -49,7 +56,7 @@ button,input{font:inherit;color:inherit}
 .list{list-style:none;margin:0;padding:0}
 .list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:1px 0;min-height:22px;align-items:baseline}
 .list a span:nth-child(2),.list a span:nth-child(3){color:var(--mute)}
-.list a:hover span,.list a:focus-visible span,.list a.on span{color:var(--hi)}
+.list a:hover span:first-child,.list a:focus-visible span:first-child,.list a.on span:first-child{font-weight:600}
 .list a:focus-visible{outline:none}
 .list .yr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .list li.out{display:none}
@@ -79,7 +86,8 @@ button,input{font:inherit;color:inherit}
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:28px}
 .info dt,.info dd{line-height:20px;padding:1px 0}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin:0}
-.info dt{color:var(--mute)}
+.info dt{color:var(--ink)}
+.info dl+dl dt,.info dl+dl dd{color:var(--mute)}
 .info dd{margin:0}
 .info dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
 .info dd a:hover{color:var(--hi)}
@@ -212,7 +220,7 @@ input{cursor:text !important}
 <g stroke-width="2" stroke="#7d7d79"><path d="M116 54 L117.5 71"/><path d="M122 52 L123 69"/><path d="M129.5 50 L130.5 67"/><path d="M137.5 48 L138.5 64"/><path d="M144.5 47 L145.5 62"/><path d="M150 47 L150.6 57"/></g>
 <ellipse class="glow" cx="152" cy="158" rx="58" ry="10" transform="rotate(-11.9 152 151)" fill="#ffd36e" stroke="none" filter="url(#gb)" opacity="0"/>
 <ellipse class="inner" cx="152" cy="151.2" rx="58" ry="6.4" transform="rotate(-11.9 152 151.2)" fill="#ececea"/>
-</svg></div><button class="sw" id="sw" type="button" aria-label="lamp switch" aria-pressed="false" title="아 좀 어두운가?"><svg viewBox="0 0 110 204" fill="none" stroke-linejoin="round">
+</svg></div><button class="sw" id="sw" type="button" aria-label="lamp switch" aria-pressed="false" title="아 좀 어두운가? is it getting dark out?"><svg viewBox="0 0 110 204" fill="none" stroke-linejoin="round">
 <path d="M0 14 C30 9 50 21 64 29 C80 38 88.3 53.8 91.3 67.8" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
 <path class="cb" d="M76.7 136.2 C79.6 150 73 161 62 171 C48 183 30 186 18 185 C10 184 5 189 0 191" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
 <g class="plug" transform="translate(-40 191) rotate(0) scale(2)" stroke="#8a8a86" stroke-width=".5" stroke-linecap="round"><rect x="-12" y="-4.5" width="12" height="9" rx="1.6" fill="#fff"/><path d="M-12 -2.2 H-17 M-12 2.2 H-17"/></g>
@@ -246,6 +254,7 @@ input{cursor:text !important}
 </div>
 
 <button type="button" class="side" id="side" aria-label="사이드바 접기" aria-expanded="true">‹</button>
+<div class="sorry" id="sorry" hidden><figure><img src="images/ui/sorry.jpg?v=2" alt="Sorry Bro, my portfolio is still under construction"><span class="clk" id="clk">00:00</span><button type="button" aria-label="닫기">×</button></figure></div>
 <div class="ctl" id="ctl"><button type="button" id="shuffle">shuffle</button><input id="q" type="search" placeholder="search" aria-label="프로젝트 검색"></div>
 <nav class="bar" id="bar" aria-label="프로젝트 이동"></nav>
 <div class="tip" id="tip"></div>
@@ -305,8 +314,9 @@ const P=[
    {i:'sd/photo-01',c:[1,7]},{i:'sd/photo-02',c:[8,5],up:1},{i:'sd/photo-04',c:[3,5]}],
   ko:[['유형','개인 작업'],['프로그램','구조 실험'],['위치','–'],['과정','구조디자인'],['지도','김세진'],['연도','2026 봄']],
   en:[['Type','Individual project'],['Program','Structural experiment'],['Site','–'],['Course','Structural Design'],['Tutor','Sejin Kim'],['Year','Spring 2026']],
-  d:'Candela의 논리를 따라 쌍곡포물면 쉘을 설계했습니다. 네 장의 쉘을 점대칭으로 배치해 서로의 수평 추력을 상쇄하고, Rhino에서 Straight Sections Loft로 직선으로 생성되는 진짜 안티클라스틱 곡면을 만들었습니다.',
-  de:'Four point-symmetric HP shells after Candela, each cancelling the others’ horizontal thrust.'},
+  full:1,
+  d:["펠릭스 칸델라의 얇은 곡면 건축에서 영감을 받아 쌍곡포물면의 기하학적 성질을 이용한 구조물을 설계했습니다. 말 안장이나 감자칩을 떠올려 보면 한쪽 방향으로는 아래로 오목하고, 그와 직교하는 다른 방향으로는 위로 볼록한 형태를 띱니다.", "중심을 기준으로 아래로 오목한 곡면은 U자 형태로 처지며 현수교 케이블처럼 인장력에 저항합니다. 반대로 직교하는 방향의 곡면은 위로 볼록하게 솟아 아치 형태로 압축력에 저항합니다.", "감자칩이 매우 얇은데도 비교적 쉽게 부서지지 않는 이유는 서로 반대 방향으로 휘어진 두 곡면이 맞물리며 형태 자체가 힘을 분산하기 때문입니다. 이 원리를 건축에 적용해 얇고 가벼우면서도 구조적 안정성을 갖춘 지붕을 구현했습니다."],
+  de:["Inspired by Félix Candela’s thin-shell architecture, I designed a structure utilizing the geometric properties of a hyperbolic paraboloid. Much like a saddle or a potato chip, this form curves downward in one direction while curving upward in the perpendicular direction.", "The concave curve along one axis resists tension, sagging into a U-shape similar to the cables of a suspension bridge. Conversely, the convex curve along the orthogonal axis rises like an arch to resist compression.", "The reason a potato chip does not easily break despite its thinness is that these two opposing curves interlock, allowing the form itself to distribute forces. By applying this principle to an architectural scale, I realized a thin and lightweight roof structure."]},
  {no:'004',id:'dongjadong',t:'deconstructive construction',type:'studio',place:'seoul, kr',yr:'2026',dir:'djd',
   wall:['djd/main-render','djd/photo-04','djd/system','djd/units','djd/scene-5','djd/p6027079'],
   flow:[{i:'djd/main-render',w:'f'},{i:'djd/on-the-site',w:'l',at:'r'},
@@ -627,6 +637,7 @@ function route(){
  hover=-1;list();vis();
  if(v==='wall')pack(false);
  if(v!=='wall'||innerWidth>820)scrollTo(0,v==='wall'?0:(innerWidth<=820?document.querySelector('.right').offsetTop:0));
+ {const SO=document.getElementById('sorry');const show=v==='proj'&&P[cur]&&P[cur].no==='003';SO.hidden=!show;sorryRun(show)}
  if(v==='proj'){fitIntro();requestAnimationFrame(fitIntro);document.fonts&&document.fonts.ready.then(fitIntro)}
 }
 
@@ -654,6 +665,11 @@ addEventListener('resize',()=>{if(pv.classList.contains('on'))fitIntro()});
 /* desktop project/about pages: the sidebar stays, but the lamp and its switch scroll away with the page (not on the main wall) */
 {const LP=[document.getElementById('lamp'),document.getElementById('sw'),document.getElementById('memo')];let tk=false;const f=()=>{tk=false;const t=innerWidth>820&&scrollY>0&&!document.getElementById('v-wall').classList.contains('on');LP.forEach(e=>e.style.translate=t?`0 ${-scrollY}px`:'')};
  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()}
+
+/* four shells is not ready yet: count the wait; × takes you back home */
+let sorryT=null;function sorryRun(on){clearInterval(sorryT);if(!on)return;const c=document.getElementById('clk');let n=0;c.textContent='00:00';sorryT=setInterval(()=>{n++;c.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')},1000)}
+document.querySelector('#sorry button').addEventListener('click',e=>{e.stopPropagation();document.getElementById('sorry').hidden=true;clearInterval(sorryT);location.hash=''});
+addEventListener('keydown',e=>{const so=document.getElementById('sorry');if(e.key==='Escape'&&!so.hidden){so.hidden=true;clearInterval(sorryT);location.hash=''}});
 document.getElementById('home').addEventListener('click',e=>{e.preventDefault();if(location.hash)location.hash='';else route()});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')document.getElementById('lbn').click();if(e.key==='ArrowLeft')document.getElementById('lbp').click();return}if(cur<0||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')location.hash='p-'+P[(cur+1)%P.length].no;if(e.key==='ArrowLeft')location.hash='p-'+P[(cur-1+P.length)%P.length].no;if(e.key==='Escape')location.hash=''});
@@ -693,7 +709,7 @@ const end=()=>{dg=null;bd.setAttribute('transform','translate(84 102) rotate(12)
 W.addEventListener('pointerup',end);W.addEventListener('pointercancel',end);
 W.addEventListener('click',e=>{e.preventDefault();if(dragged){dragged=false;return}
  if(!plugged){plug();return}
- on=!on;show();mine={v:on,t:Date.now()};fetch(DB,{method:'PUT',body:JSON.stringify(on)}).catch(()=>{})});
+ on=!on;show();mine={v:on,t:Date.now()};{const n=Date.now();hits=hits.filter(x=>n-x<30000);hits.push(n);if(hits.length>=4)memo()}fetch(DB,{method:'PUT',body:JSON.stringify(on)}).catch(()=>{})});
 M.addEventListener('click',()=>{const o=M.classList.toggle('open');M.setAttribute('aria-expanded',o);place()});
 addEventListener('resize',place);
 let u=null;try{u=localStorage.getItem('unplug')}catch(_){}
