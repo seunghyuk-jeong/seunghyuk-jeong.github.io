@@ -22,8 +22,8 @@ a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr)}
 .idx{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:14px 16px 14px max(1.4vw,14px);overflow-y:auto}
-.me{display:block;margin-bottom:0;padding-bottom:18px}
-.lampset{display:flex;flex-direction:column;align-items:flex-start;flex:1 0 auto}
+.me{display:block}
+.lampset{display:flex;flex-direction:column;align-items:flex-start;flex:1 0 auto;padding-top:20px}
 .lamp{display:block;margin:0 0 0 calc(-1*max(1.4vw,14px));padding:0;border:0;background:none;width:min(200px,100%);align-self:flex-start;pointer-events:none}
 .lamp svg{display:block;width:100%;height:auto;overflow:visible}
 .lamp .inner{transition:fill .25s}.lamp .glow{transition:opacity .3s}
@@ -35,14 +35,14 @@ button,input{font:inherit;color:inherit}
 .sw.on .rt{fill:#e4e4e1}.sw.on .rb{fill:#fff}
 .me span{color:var(--mute)}
 .list{list-style:none;margin:0;padding:0}
-.list a{display:grid;grid-template-columns:34px minmax(0,1.5fr) minmax(0,1fr) 38px;gap:10px;padding:1px 0;min-height:22px;align-items:baseline}
-.list a span:nth-child(3),.list a span:nth-child(4){color:var(--mute)}
+.list a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 38px;gap:10px;padding:1px 0;min-height:22px;align-items:baseline}
+.list a span:nth-child(2),.list a span:nth-child(3){color:var(--mute)}
 .list a:hover span,.list a:focus-visible span,.list a.on span{color:var(--hi)}
 .list a:focus-visible{outline:none}
 .list .yr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .list li.out{display:none}
 .foot{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:28px}
-.foot a:hover,.foot a[aria-current]{color:var(--hi)}
+.foot a:hover,.foot a[aria-current],.ctl a:hover,.ctl a[aria-current]{color:var(--hi)}
 .right{position:relative;min-height:100vh;padding:14px max(1.4vw,14px) 80px 0}
 .wall{position:relative}
 .tile{position:absolute;left:0;top:0;padding:0;border:0;background:var(--ph);cursor:pointer;transition:opacity .2s}
@@ -63,7 +63,8 @@ button,input{font:inherit;color:inherit}
 .pg.on{display:block}
 .phead{max-width:1000px;margin-bottom:clamp(40px,7vw,96px)}
 .phead h1{font:inherit;font-weight:500;margin:0 0 16px}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:28px}
+.info dt,.info dd{line-height:20px;padding:1px 0}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin:0}
 .info dt{color:var(--mute)}
 .info dd{margin:0}
@@ -72,6 +73,13 @@ button,input{font:inherit;color:inherit}
 .intro,.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .intro p,.tx p{margin:0;max-width:56ch;line-height:1.55}
 .intro .en,.tx .en{color:var(--mute)}
+.intro.full>div>p+p{margin-top:.9em}
+.intro{overflow:hidden}
+.intro.clip{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+.more{display:block;background:none;border:0;padding:6px 0 0;margin:0;font:inherit;color:var(--mute)}
+.more:hover{color:var(--hi)}
+.more[hidden]{display:none}
+
 .flow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;row-gap:clamp(36px,6vw,96px);align-items:start}
 .shot{position:relative;background:var(--ph);width:100%;margin:0;cursor:zoom-in}
 .row{display:flex;gap:16px;align-items:flex-start}
@@ -94,6 +102,7 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .flow{container-type:inline-size}
 .flow .shot.up{margin-top:calc(-1 * clamp(36px,6vw,96px) - 9cqw);z-index:1}
 .tx{padding:8px 0}
+.tx.nt{grid-template-columns:minmax(0,1fr);gap:8px;align-self:center}
 .lb{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px 56px}
 .lb[hidden]{display:none}
 .lbf{position:relative;background:var(--ph);max-width:100%;max-height:100%}
@@ -103,7 +112,9 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .lb p{position:absolute;left:14px;bottom:8px;margin:0}
 .lb button:hover{color:var(--hi)}
 .bar{position:fixed;left:34%;right:0;bottom:0;z-index:25;display:none;justify-content:space-between;padding:8px max(1.4vw,14px) 10px 0;background:var(--bg)}
-.bar.on{display:flex}
+.bar.on{display:none}
+#v-proj{margin-right:calc(-1*max(1.4vw,14px))}
+#v-proj .phead,#v-proj .tx{padding-right:max(1.4vw,14px)}
 .bar a{padding:6px 0;min-height:32px}
 .bar a:hover{color:var(--hi)}
 .ab{max-width:900px}
@@ -126,15 +137,17 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 @media(min-width:1400px){.app{grid-template-columns:480px minmax(0,1fr)}.bar{left:480px}}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
- .idx{position:static;height:auto;padding:14px}
- .me{padding-bottom:10px}
- .lampset{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+ .idx{position:static;height:100vh;height:100svh;padding:14px}
+ .lampset{align-items:stretch}
  .lamp{width:170px}
- .lampset{align-items:center;flex:none}
- .sw{width:64px;margin:0 -14px 0 0}
+ .sw{width:72px;margin:auto -14px 14px auto}
  .sw svg{transform:scaleX(-1)}
+ .ctl{transition:opacity .2s}
+ .ctl.away{opacity:0;pointer-events:none}
  .right{padding:10px 14px 80px}
  .bar{left:0;padding-left:14px}
+ #v-proj{margin:0 -14px}
+ #v-proj .phead,#v-proj .tx{padding:0 14px}
  .info,.intro,.tx{grid-template-columns:minmax(0,1fr)}
  .flow>*{grid-column:1/-1 !important}
  .flow .shot.up{margin-top:0}
@@ -142,7 +155,7 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
  .flow{row-gap:28px}
  .ab .cols{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:480px){.list a{grid-template-columns:34px minmax(0,1fr) 38px}.list a span:nth-child(3){display:none}}
+@media(max-width:480px){.list a{grid-template-columns:minmax(0,1fr) 38px}.list a span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.tile.anim{transition:opacity .2s}}
 html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2221%22%20height%3D%2221%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M10.5%201v7M10.5%2013v7M1%2010.5h7M13%2010.5h7%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M10.5%201v7M10.5%2013v7M1%2010.5h7M13%2010.5h7%22/%3E%3C/g%3E%3C/svg%3E") 10 10,crosshair}
 a,button,.tile,.shot,label{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2221%22%20height%3D%2221%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M10.5%201v7M10.5%2013v7M1%2010.5h7M13%2010.5h7%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%223.5%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M10.5%201v7M10.5%2013v7M1%2010.5h7M13%2010.5h7%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%223.5%22/%3E%3C/g%3E%3C/svg%3E") 10 10,pointer !important}
@@ -158,7 +171,7 @@ input{cursor:text !important}
 
 <div class="app">
   <aside class="idx">
-    <a class="me" href="#" id="home">정승혁 <span>jeong seunghyuk</span><br><span>architecture, korea university / hku</span></a>
+    <a class="me" href="#" id="home">정승혁 <span>jeong, seunghyuk</span></a>
     <div class="lampset"><div class="lamp" id="lamp" aria-hidden="true"><svg viewBox="0 0 218 178" fill="#fff" stroke="#8a8a86" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
 <defs><radialGradient id="lg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".6" stop-color="#ffe39a"/><stop offset="1" stop-color="#f6c766"/></radialGradient>
 <filter id="gb" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
@@ -183,7 +196,7 @@ input{cursor:text !important}
 <path class="rb" d="M-8 0 V11 C-8 15 -5 17 0 17 C5 17 8 15 8 11 V0 Z" fill="#e4e4e1"/>
 </g></svg></button></div>
         <ol class="list" id="list"></ol>
-    <nav class="foot" aria-label="섹션"><a href="#drawings" data-sec="drawings">drawings</a><a href="#sketches" data-sec="sketches">sketches</a><a href="#models" data-sec="models">models</a><a href="#about" id="abl">about</a></nav>
+    <nav class="foot" aria-label="섹션"><a href="#sketches" data-sec="sketches">sketches</a><a href="#models" data-sec="models">models</a><a href="#about" id="abl">about</a></nav>
   </aside>
 
   <main class="right">
@@ -192,16 +205,14 @@ input{cursor:text !important}
     </section>
     <section class="pg" id="v-proj" aria-live="polite"></section>
     <section class="pg ab" id="v-about" aria-label="소개">
-      <p>정승혁. 고려대학교 건축학과(5년제) 4학년, 2026년 홍콩대학교 교환학생.</p>
-      <p>손으로 먼저 생각합니다. 스케치로 시작해 모형으로 확인하고, 도면으로 정리합니다. 철거 현장의 목재와 흙, 대나무처럼 그 땅에서 나오는 재료로 반복 가능한 구조 시스템을 만드는 데 관심이 있습니다.</p>
-      <p style="color:var(--mute)">Jeong Seunghyuk is a 4th-year Bachelor of Architecture candidate (5-year course) at Korea University, on exchange at the University of Hong Kong in 2026. He works by hand first: sketch, model, then drawing.</p>
+      <p>건축을 배우고 있습니다. 도시와 공동주택을 좋아합니다. 디자인을 어떻게 구현할지에 관심이 많습니다.</p>
+      <p style="color:var(--mute)">Studying architecture with a strong interest in cities and collective housing, I explore how design concepts can be effectively realized in the built environment.</p>
       <div class="cv">
-        <div><p class="m">education</p><ul><li>Korea University, Bachelor of Architecture<span>4th year candidate, 5-year course</span></li><li>The University of Hong Kong<span>Exchange, 2026</span></li></ul></div>
+        <div><p class="m">education</p><ul><li>Korea University, Bachelor of Architecture<span>4th year candidate, 5-year course</span></li><li>The University of Hong Kong<span>Exchange Programme, 2026</span></li></ul></div>
         <div><p class="m">language</p><ul class="ct"><li><span>Korean</span>Native</li><li><span>English</span>Proficient (TOEFL iBT 102)</li></ul></div>
         <div><p class="m">skills</p><ul><li>Rhinoceros, AutoCAD, D5 Render</li><li>Photoshop, Illustrator, InDesign</li><li>Physical model making</li></ul></div>
         <div><p class="m">honors</p><ul class="dt"><li><span>Mar 2026</span>Featured Work, Korea University Pre-Graduation Exhibition &lt;Make’em, Make it!&gt;</li><li><span>Apr 2025</span>Shortlisted, RE:FORM Competition</li></ul></div>
         <div><p class="m">activities</p><ul class="dt"><li><span>Jan 2026</span>Junglim Architecture Awards for Student 2026</li><li><span>Jul 2025</span>Exhibition Design, Korea University Graduation Exhibition &lt;Ground, Build, Re-ground&gt;</li><li><span>Feb 2025</span>Exhibition Design, Korea University Pre-Graduation Exhibition &lt;Tracing&gt;</li><li><span>Jun 2023</span>Ulsan Architecture Competition 2023</li><li><span>Jul 2022</span>Korean Rural Architecture Competition 2022</li></ul></div>
-        <div><p class="m">writing</p><ul><li>거의격월간 몰라도되는데<span>편집 동아리</span></li><li>Jane Jacobs 4–6장<span>ARCH401 발표</span></li><li>Photographing<span>HKU 리뷰 카드</span></li></ul></div>
         <div><p class="m">contact</p><ul class="ct"><li><span>mail</span><a href="mailto:seunghyuk01@korea.ac.kr">seunghyuk01@korea.ac.kr</a></li><li><span>instagram</span><a href="https://www.instagram.com/seunghyuk.jeong/" target="_blank" rel="noopener">@seunghyuk.jeong</a></li><li><span>location</span>Seoul, Korea</li></ul></div>
       </div>
     </section>
@@ -216,7 +227,7 @@ input{cursor:text !important}
 <script>
 {
 const P=[
-{no:'001',id:'ripple',t:'one big ripple',type:'studio',place:'면목동, 서울',yr:'2025',dir:'obr',
+{no:'001',id:'ripple',t:'one big ripple',type:'studio',place:'seoul, kr',yr:'2025',dir:'obr',
   wall:['img-00','gfp','img-02','sketch-4','section','img-03','diagram-05','sketch-1'],
   flow:[{i:'img-00',w:'f'},
    {i:'site-photo-old',c:[1,7]},{i:'diagram-01',c:[6,7],up:1},
@@ -235,7 +246,7 @@ const P=[
    '이를 실현하기 위해 빗물을 모으는 6.5m 크기의 기본 모듈과 수영장 등을 받치는 13m 크기의 대형 모듈을 반복해 배치하는 방식을 택했습니다. 크고작은 모듈의 조합을 통해 물길과 정원, 수영장은 물론 도서관·공연장·카페 같은 공간들을 입체적으로 담아냈습니다. 작은 단위에서 출발한 이 확장은 고립된 인프라 부지를 주변 도시 및 하천과 다시 연결하며, 한 방울의 물에서 시작된 파장이 도시 전반으로 퍼져나가는 공공 공간을 만듭니다.'],
   de:['Can a neglected urban retention basin be transformed into a place where people want to stay? This project aims to turn the Myeonmok Retention Basin—originally built for flood control—into a new urban hub by integrating a public swimming pool and community spaces. First, the concrete parking lot separating the residential area from Jungnangcheon Stream is removed to restore permeable soil and wetlands where rainwater can seep in. By naturally purifying and circulating the collected rainwater and stream water, the design lowers urban temperatures while maintaining the basin’s original flood-prevention function during heavy rainfall.',
    'To achieve this, the proposal adopts a repeatable layout combining 6.5m base modules that collect rainwater with 13m large modules that support structures like the swimming pool. Through the combination of large and small modules, waterways, gardens, and pools are three-dimensionally interwoven with programs such as a library, a performance hall, and cafes. Starting from a small unit, this expansion reconnects the isolated infrastructure site with the surrounding city and stream, creating a public space where a ripple started by a single drop of water spreads across the entire city.']},
- {no:'002',id:'above',t:'above all shared',type:'studio',place:'정동, 서울',yr:'2025',dir:'aas',
+ {no:'002',id:'above',t:'above all shared',type:'studio',place:'seoul, kr',yr:'2025',dir:'aas',
   wall:['aas/scene-8','aas/shina-2','aas/sketch-4','aas/gf','aas/scene-14','aas/md','aas/untitled-1','aas/sketch-9','aas/east-elev-crop','aas/p1015695'],
   flow:[{i:'aas/scene-8',w:'f'},{i:'aas/section',w:'f'},{i:'aas/site-plan',w:'l',at:'r'},
    {i:'aas/sketch-1',c:[1,7]},{i:'aas/sketch-2',c:[6,7],up:1},{i:'aas/sketch-3',c:[2,7]},
@@ -255,22 +266,21 @@ const P=[
    {floors:[['aas/east-elev-crop','East'],['aas/north-elev-crop','North'],['aas/south-elev-crop','South'],['aas/west-elev-crop','West']],c:[4,7]},
    {i:'aas/p1015695',w:'l',at:'r'},
    {i:'aas/model-02',c:[1,7]},{i:'aas/model-01',c:[9,4],up:1},{i:'aas/model-03',w:'f'},{i:'aas/model-04',c:[4,5]}],
-  ko:[['유형','개인 작업'],['프로그램','용도 전환, 공공 전망대'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025 가을'],['모형','1:100, PLA(3D 프린트), MDF, 석고, 뮤지엄 보드']],
-  en:[['Type','Individual project'],['Program','Adaptive reuse, public observatory'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','Fall 2025'],['Model','1:100, PLA (3D printed), MDF, plaster, museum board']],
-  d:['도시의 역사가 모두의 자산이라면, 그 지평선 역시 소수의 사치가 되어서는 안 됩니다. 정동 근대사의 조용한 증인인 신아빌딩은 서울 도시 조직의 중요한 결절점입니다. 그러나 주변 스카이라인이 배타적인 고층 건물로 채워지면서, 집단의 기억과 도시의 지평선을 누릴 권리는 점점 사유화되고 있습니다.',
-   '‘Above All Shared’는 이 역사적 건물을 공공의 쉼터로 바꾸는 용도 전환을 제안합니다. 떠 있는 전망대를 더해, 소수에게만 허락되던 서울 역사의 파노라마를 모든 시민에게 돌려주고자 합니다. 계산 설계로 시야와 구조의 가벼움을 최적화한 이 개입은 과거의 유산과 미래 도시의 민주적 열망 사이에 대화를 만듭니다. 단순한 리노베이션이 아니라, 사적 이익보다 공공의 공유지를 우선하는 도시에 대한 선언입니다.'],
-  de:['If the history of a city is a collective asset, its horizon should not be a private luxury. The Shina Building, a silent witness to the modern history of Jeong-dong, stands as a crucial node in Seoul’s urban fabric. However, as the surrounding skyline is increasingly dominated by exclusive high-rises, the collective memory and the right to the urban horizon are being privatized.',
-   '‘Above All Shared’ proposes an adaptive reuse of this historic structure, transforming it into a public sanctuary. By integrating a floating observatory, the project seeks to return the panoramic view of Seoul’s history—once reserved for the few—to the hands of all citizens. Utilizing computational design to optimize visibility and structural lightness, the intervention creates a dialogue between the heritage of the past and the democratic aspirations of the future city. It is not merely a renovation, but a manifesto for urbanism that prioritizes public commons over private interest.']},
+  ko:[['유형','개인 작업'],['프로그램','용도 전환, 공공 전망대'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025 가을']],
+  en:[['Type','Individual project'],['Program','Adaptive reuse, public observatory'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','Fall 2025']],
+  full:1,
+  d:["누가 돈 주고 하늘을 봅니까? 오늘날 정동의 역사적 풍경과 서울의 스카이라인을 조망할 권리는 높은 임대료를 지불할 수 있는 소수의 전유물이 되었습니다. 본 프로젝트는 '원본'이라는 이름으로 건물의 덧대어진 역사를 지워버리는 일반적인 재생 방식에서 벗어나, 신아빌딩의 현재 모습과 일상을 온전히 보존하는 길을 택했습니다. 대신 8개의 CFT 기둥과 가새, 전단벽 코어로 지지되는 지름 50m 규모의 독립된 공중 전망대를 지상 50m 위에 띄워, 기존 건물에 물리적 부담을 주지 않으면서도 모든 시민에게 조망의 권리를 돌려줍니다.", "전망대는 덕수궁과 정동교회 등 역사적 좌표를 정밀하게 조준하는 '렌즈(The Lens)' 모듈과, 서울의 변화하는 도시 파노라마를 담으며 이중 외피로 작동하는 '필터(The Filter)' 모듈로 구성됩니다. 하부의 로어 데크에서 시작해 카페와 전시 공간, 중정이 어우러진 미들 데크를 거쳐 사방이 열린 어퍼 데크 광장에 이르기까지, 방문객들은 입체적인 동선을 따라 과거와 현재를 동시에 경험합니다. 트러스 내부에 설비를 통합한 바닥 공조 시스템과 유니버설 디자인, 그리고 도시를 비추는 천장 반사판을 통해, 건물을 짓누르지 않으면서도 시민 모두에게 열려 있는 공중의 거실을 구현했습니다."],
+  de:["Who pays to look at the sky? Today, the right to view Jeong-dong’s historic landscape and Seoul’s skyline has become the private privilege of those who can afford high rents. Rather than erasing later additions in pursuit of a singular \"original\" state, this project preserves the Sin-a Building and its daily life entirely untouched. Instead, a 50-metre-wide public observatory floats 50 metres above the ground, independently supported by eight CFT columns, bracing, and a shear wall core—returning panoramic views to all citizens without burdening the historic structure.", "The observatory is defined by two viewing modules: \"The Lens,\" angled precisely towards historic landmarks like Deoksugung Palace, and \"The Filter,\" a pixel-like double-skin facade framing the wider urban panorama while regulating light and thermal loads. Rising from the Lower Deck through the salon-like Middle Deck with its central courtyard to the open-air Upper Deck plaza, visitors experience past and present simultaneously. Integrating building services within the truss floor, universal accessibility, and ceiling reflectors that mirror the city below, the project creates an inclusive urban living room suspended above history."]},
  {no:'003',id:'shells',t:'four shells',type:'structure',place:'–',yr:'2026',dir:'sd',
   wall:['sd/photo-03','sd/photo-02','sd/sketch-4'],
   flow:[{i:'sd/photo-03',w:'f'},
    {i:'sd/sketch-2',c:[1,5]},{i:'sd/sketch-1',c:[5,8],up:1},{i:'sd/sketch-3',c:[2,5]},{i:'sd/sketch-4',c:[8,5],up:1},
    {i:'sd/photo-01',c:[1,7]},{i:'sd/photo-02',c:[8,5],up:1},{i:'sd/photo-04',c:[3,5]}],
-  ko:[['주제','쌍곡포물면(HP) 쉘'],['과정','구조디자인'],['지도','김세진'],['연도','2026']],
-  en:[['Subject','Hyperbolic paraboloid shells'],['Course','Structural Design'],['Tutor','Sejin Kim'],['Year','2026']],
+  ko:[['유형','개인 작업'],['프로그램','구조 실험'],['위치','–'],['과정','구조디자인'],['지도','김세진'],['연도','2026 봄']],
+  en:[['Type','Individual project'],['Program','Structural experiment'],['Site','–'],['Course','Structural Design'],['Tutor','Sejin Kim'],['Year','Spring 2026']],
   d:'Candela의 논리를 따라 쌍곡포물면 쉘을 설계했습니다. 네 장의 쉘을 점대칭으로 배치해 서로의 수평 추력을 상쇄하고, Rhino에서 Straight Sections Loft로 직선으로 생성되는 진짜 안티클라스틱 곡면을 만들었습니다.',
   de:'Four point-symmetric HP shells after Candela, each cancelling the others’ horizontal thrust.'},
- {no:'004',id:'dongjadong',t:'reclaimed dongja',type:'studio',place:'동자동, 서울',yr:'2026',dir:'djd',
+ {no:'004',id:'dongjadong',t:'deconstructive construction',type:'studio',place:'seoul, kr',yr:'2026',dir:'djd',
   wall:['djd/main-render','djd/photo-04','djd/system','djd/units','djd/scene-5','djd/p6027079'],
   flow:[{i:'djd/main-render',w:'f'},{i:'djd/on-the-site',w:'l',at:'r'},
    {i:'djd/section-terra',c:[3,8]},
@@ -278,10 +288,11 @@ const P=[
    {i:'djd/units',w:'f'},{i:'djd/unit',c:[2,7]},
    {i:'djd/photo-04',c:[1,7]},{i:'djd/photo-03',c:[9,4],up:1},{i:'djd/photo-01',c:[2,7]},{i:'djd/photo-02',c:[9,4],up:1},{i:'djd/p6027079',w:'f'},
    {i:'djd/scene-5',c:[1,7]},{i:'djd/scene-7',w:'f'},{i:'djd/indoor-material-named',w:'l',at:'r'}],
-  ko:[['프로그램','모듈러, 주거'],['위치','서울 동자동'],['과정','설계 스튜디오 V'],['지도','박상욱'],['연도','2026']],
-  en:[['Program','Modular, housing'],['Site','Dongja-dong, Seoul'],['Course','Design Studio V'],['Tutor','Sangwook Park'],['Year','2026']],
-  d:'철거에서 나온 재생 목재, 현장의 흙, 회수한 파사드 요소로 새 주거를 짓는 제안입니다. CLT, 재생 목재, 다짐 흙의 하이브리드 구조를 만들고, Grasshopper로 현수선 아치 형태의 1:1 슬래브 목업을 설계하고 제작했습니다.',
-  de:'Housing built from what demolition leaves behind: reclaimed timber, site earth and salvaged facades, tested in a 1:1 catenary slab mock-up.'},
+  ko:[['유형','개인 작업'],['프로그램','모듈러, 주거'],['위치','서울 동자동'],['과정','설계 스튜디오 V'],['지도','박상욱'],['연도','2026 봄']],
+  en:[['Type','Individual project'],['Program','Modular, housing'],['Site','Dongja-dong, Seoul'],['Course','Design Studio V'],['Tutor','Sangwook Park'],['Year','Spring 2026']],
+  full:1,
+  d:["언제까지 모든 것을 소거하고 다시 지어야 할까요? 그 땅에 존재하는 재료를 활용해 건물을 지을 수는 없는 걸까요? 본 프로젝트는 노후 도심을 전면 철거하는 관행 대신 기존 재료와 산업 부산물을 활용한 순환적 주거 건축을 제안합니다. 목재 산업의 자투리 목재와 운송업의 폐팔레트를 재가공하고, 현장에서 채취한 흙을 결합해 하이브리드 바닥판을 고안했습니다. 각도를 번갈아 배치해 톱니처럼 흙과 맞물리는 목재 판재 양단을 케이블로 팽팽하게 당겨 아치와 같은 압축 구조 원리를 구현했습니다. 이 슬래브 유닛을 쇠못 없이 목재 끼움 방식으로 조립되는 순수 목구조 프레임이 지지합니다.", "이 구조 시스템은 3.6m × 3.6m 크기의 기본 모듈을 바탕으로 아파트 단지까지 유연하게 확장됩니다. 외부로 돌출된 목재 프레임은 바닥판의 인장력을 잡아주는 구조적 역할과 동시에 빗물을 처리하는 홈통 기능을 겸합니다. 아치형 슬래브의 형태가 입면의 조형 요소로 고스란히 드러나도록 했습니다. 폐기물을 구조 부재로 치환하고 해체와 재조립이 가능한 구축 방식을 통해, 환경적 부담을 최소화하는 새로운 재개발 대안을 제시합니다."],
+  de:["How long should we continue to erase everything and build anew? Could we not construct buildings using the materials already present on the site? Instead of the conventional practice of total demolition in ageing urban areas, this project proposes a circular housing model built from existing materials and industrial by-products. Reclaiming offcuts from the timber industry and discarded shipping pallets, it introduces a hybrid floor slab combined with locally sourced earth. Timber planks arranged at alternating angles interlock with compacted soil like teeth, while tension cables pull both ends to create an arch-like compression system. These slab units are supported by a nail-free, interlocking timber frame.", "Based on a repeatable 3.6 m × 3.6 m module, this structural system scales flexibly up to multi-family apartment complexes. Protruding exterior timber frames act as structural tension ties while doubling as rainwater downpipes, allowing the arched slab profile to read directly on the facade. By turning waste into primary structural components through a demountable assembly, the project offers a low-impact alternative to tabula rasa urban redevelopment."]},
 {no:'005',id:'carossa',t:"ca' rossa",type:'competition',place:'lison, it',yr:'2026',dir:'lwn',
   wall:['v0','ground-floor-plan','v2','d4','s1','v4','v5'],
   flow:[{i:'v0',w:'f'},
@@ -291,25 +302,26 @@ const P=[
    {i:'ground-floor-plan',w:'f'},{i:'first-floor-plan',w:'l'},
    {i:'s1',w:'f'},{i:'s2',w:'l',at:'r'},
    {i:'v1',w:'l'},{i:'v2',w:'l',at:'r'},{i:'hut',w:'m',at:'c'},{i:'v3',w:'f'},{i:'v4',w:'l'},{i:'v5',w:'l',at:'r'}],
-  ko:[['프로그램','용도 전환, 와이너리, 숙박'],['위치','이탈리아 리손'],['유형','국제 공모전'],['결과','Honourable Mention'],['팀','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['연도','2026']],
-  en:[['Program','Adaptive reuse, winery, hospitality'],['Site','Lison, Italy'],['Type','International competition'],['Result','Honourable Mention'],['Team','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['Year','2026']],
+  ko:[['유형','국제 공모전, 공동 작업'],['프로그램','용도 전환, 와이너리, 숙박'],['위치','이탈리아 리손'],['지도','–'],['팀','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['결과','Honourable Mention'],['연도','2026 봄']],
+  en:[['Type','International competition, collaborative'],['Program','Adaptive reuse, winery, hospitality'],['Site','Lison, Italy'],['Tutor','–'],['Team','Seunghyuk Jeong, Sirui Cheng, Hyeonuk Seo'],['Result','Honourable Mention'],['Year','Spring 2026']],
   d:['이 프로젝트는 이탈리아 베네치아 평원 동쪽 끝 리손(Lison) 지역에 방치된 옛 와이너리 \'카 로사(Ca’ Rossa)\'를 과도하게 복원하거나 단순한 향수의 대상으로 삼지 않고, 보존과 변형 사이의 섬세한 균형을 모색합니다. 지붕이 사라진 채 식물이 자라난 유적에서 과거 생산 공간과 대볼트 공간을 잇는 \'역사의 축\'과 식물이 뒤덮은 로지아에서 시작하는 \'자연의 축\'이라는 두 가지 방향성을 도출하고, 중앙 안뜰을 폐허와 건축적 개입이 만나는 전환점으로 삼습니다.',
    '이를 바탕으로 프로젝트는 유적을 기념비화하는 대신 기존 건축 언어를 반전시킨 새로운 전시 건물을 배치하고, 상부 플랫폼을 통해 옛 와이너리를 거리를 두고 관찰하게 함으로써 기억을 환기합니다. 또한 절제된 형태의 객실과 현대식 지붕을 더해 기존 경관과 조화를 이루며, 동선의 끝에서는 유적의 두꺼운 벽을 통과해 실제 와인 양조가 다시 이루어지는 공간으로 이어집니다. 결국 이 작업은 와이너리를 단순히 재건하는 것이 아니라, 절제를 통해 역사가 과거의 박제된 이미지가 아닌 일상 속 살아있는 존재로 지속되게 하는 기억의 풍경을 만드는 데 목적이 있습니다.'],
   de:['Located in the rural settlement of Lison on the eastern edge of the Venetian plain, this project addresses the abandoned winery Ca’ Rossa by seeking a careful balance between preservation and transformation, avoiding both over-restoration and mere nostalgia. Reading the remaining fragments where weathering and vegetation overlap, the design establishes two spatial directions: the Axis of History, which connects former production spaces to a large vaulted volume, and the Axis of Nature, which emerges from a plant-reclaimed loggia. These axes meet at a central courtyard that serves as a transition point between ruin and contemporary intervention.',
    'Rather than monumentalizing the ruins with a heroic gesture, the proposal introduces a new exhibition building that inverts the existing architectural language and allows visitors to observe the old winery from an upper platform. Restrained guest rooms and an understated contemporary roof extend the historic lines into the vineyards, while at the end of the route, visitors re-enter through the thick historic walls where winemaking directly resumes. Ultimately, the project is not about rebuilding a winery, but about using architectural restraint to preserve the possibility of memory—allowing history to remain an active presence within everyday life rather than a frozen image of the past.']},
- {no:'006',id:'bamboo',t:'bamboo umbrella',type:'studio',place:'lau fau shan, hk',yr:'2026',dir:'bamboo',
+ {no:'006',id:'bamboo',t:'beyond scaffolding',type:'studio',place:'lfs, hk',yr:'2026',dir:'bamboo',
   wall:['bamboo/section','bamboo/photo-06','bamboo/artboard-5','bamboo/unit-axon','bamboo/photo-07','bamboo/artboard-2','bamboo/plans'],
   flow:[{i:'bamboo/siteplan',c:[3,8]},
    {i:'bamboo/photo-01',c:[1,5]},{i:'bamboo/photo-02',c:[7,5],up:1},{i:'bamboo/photo-03',c:[2,5]},{i:'bamboo/photo-04',c:[8,5],up:1},
    {i:'bamboo/photo-06',c:[1,5]},{i:'bamboo/photo-07',c:[7,5],up:1},{i:'bamboo/photo-09',c:[2,5]},
    {i:'bamboo/artboard-1',c:[1,7]},{i:'bamboo/artboard-2',c:[9,3],up:1},{i:'bamboo/artboard-3',c:[2,6]},{i:'bamboo/artboard-4',c:[6,7],up:1},
    {i:'bamboo/artboard-5',c:[1,8]},{i:'bamboo/artboard-6',c:[4,9]},{i:'bamboo/artboard-7',c:[2,7]},
-   {p:1},
+   
    {i:'bamboo/plans',c:[3,8]},{i:'bamboo/section',c:[3,8]},{i:'bamboo/unit-axon',c:[6,7]}],
-  ko:[['프로그램','주거, 대나무 구조 시스템'],['위치','홍콩 Lau Fau Shan'],['과정','HKU 설계 스튜디오'],['연도','2026']],
-  en:[['Program','Housing, bamboo structural system'],['Site','Lau Fau Shan, Hong Kong'],['Course','HKU design studio'],['Year','2026']],
-  d:'굴 양식 마을 Lau Fau Shan에서, 건물 한 채가 아니라 반복할 수 있는 구조 시스템을 설계했습니다. 대나무 다발을 이중 링으로 묶은 사선 기둥이 층마다 끊기며 방사형 리브로 펼쳐져 우산을 이루고, 우산 한두 개가 한 세대가 됩니다.',
-  de:'A repeatable system rather than a building: bundled bamboo columns open into radial ribs, and one or two umbrellas make a home.'}
+  ko:[['유형','개인 작업'],['프로그램','주거, 대나무 구조 시스템'],['위치','홍콩 라우파우산'],['과정','Design 7 (HKU)'],['지도','Donn Holohan'],['연도','2026 가을']],
+  en:[['Type','Individual project'],['Program','Housing, bamboo structural system'],['Site','Lau Fau Shan, Hong Kong'],['Course','Design 7 (HKU)'],['Tutor','Donn Holohan'],['Year','Fall 2026']],
+  full:1,
+  d:["홍콩에서 대나무는 손쉽게 구할 수 있는 재료이지만, 임시 비계나 단층 파빌리온을 넘어서는 용도로는 거의 쓰이지 않습니다. 본 프로젝트는 이러한 한계를 넘어, 대나무 원목을 다층 주거 건축의 주요 구조 부재로 제안합니다. 철근망 가공 공정에서 착안해 가공하지 않은 대나무 줄기를 원통형으로 배열하고 타이로 결속함으로써 좌굴을 방지했으며, 상층부로 갈수록 하중에 비례해 줄기 수를 줄였습니다. 기둥 상부에서는 대나무 보가 우산살처럼 방사형으로 뻗어 3~4m의 스팬을 지탱하므로, 그 위에 얹히는 CLT 바닥판의 두께를 최소화할 수 있습니다.", "급경사 대지에 자리 잡은 가벼운 건물은 거대한 콘크리트 기초 대신 지반 보강용 스크류 파일의 축을 따라 기둥을 세워 대지를 지탱합니다. 횡력에 저항하기 위해 주거동은 배면의 프리컷 화강암 전단벽 코어를 향해 10도 기울어져 기대며, 층마다 0.5m씩 물러나 해안 지역인 라우파우산의 습한 기후로부터 건물을 보호하는 깊은 처마를 만듭니다. 평면에서는 모서리 기둥을 벽 속에 숨겨 반듯한 방을 확보하고 공용 공간의 기둥은 드러냄으로써, 대나무의 태생적 한계를 구조와 공간의 언어로 그대로 풀어냈습니다."],
+  de:["In Hong Kong, bamboo is readily available yet rarely used beyond temporary scaffolding or single-storey pavilions. Moving past these limits, this project proposes raw bamboo as a primary structural element for multi-storey residential architecture. Adapting rebar cage assembly, unprocessed culms are arranged in a cylinder and bound with ties to prevent buckling, tapering towards upper storeys in proportion to the load. At each column top, bamboo beams radiate outwards like umbrella ribs, spanning 3 to 4 metres so the overlying CLT floor slabs remain as thin as possible.", "Sited on a steep slope, the lightweight building avoids massive concrete foundations by erecting columns directly along the axes of ground-stabilising screw piles. To resist lateral forces, the residential block leans at 10 degrees against a rear pre-cut granite shear wall core, stepping back 0.5 metres per storey to form deep, rain-shielding eaves in Lau Fau Shan’s humid coastal climate. Floor plans conceal corner columns inside walls for orthogonal rooms while exposing them in communal spaces, translating bamboo’s inherent limitations directly into structure and space."]}
 ];
 const MODE=['model','sketch','drawing','diagram','model'];
 const CAP={"site-plan": ["배치도", "Site plan"], "ground-floor-plan": ["지상층 평면도", "Ground floor plan"], "first-floor-plan": ["상부층 평면도", "First floor plan"], "s1": ["단면도 1", "Section 1"], "s2": ["단면도 2", "Section 2"], "hut": ["헛 구조", "Hut"], "gfp": ["지상층 평면도", "Ground floor plan"], "ugfp": ["상부층 평면도", "Upper ground floor plan"], "section": ["단면도", "Section"], "aas/site-plan": ["배치도", "Site plan"], "aas/section": ["단면도", "Section"], "aas/structure-axo": ["구조 액소노메트리", "Structure axonometry"], "aas/axon": ["액소노메트리", "Axonometry"], "bamboo/siteplan": ["배치도", "Site plan"], "bamboo/plans": ["평면도", "Plans"], "bamboo/section": ["단면도", "Section"], "bamboo/unit-axon": ["유닛 액소노메트리", "Unit axonometry"], "djd/units": ["평면도", "Plan"], "djd/unit": ["유닛 평면도", "Unit plans"], "djd/section-terra": ["단면 투시도", "Sectional perspective"]};
@@ -455,7 +467,7 @@ const ro=new ResizeObserver(()=>pack(false));ro.observe(wall);
 /* index */
 let cur=-1,hover=-1,q='';
 const L=document.getElementById('list');
-function list(){L.innerHTML=P.map((p,k)=>`<li data-k="${k}"><a href="#p-${p.no}" data-k="${k}" class="${k===cur?'on':''}"><span>${p.no}</span><span>${p.t}</span><span>${p.place}</span><span class="yr">${p.yr||'–'}</span></a></li>`).join('')}
+function list(){L.innerHTML=P.map((p,k)=>`<li data-k="${k}"><a href="#p-${p.no}" data-k="${k}" class="${k===cur?'on':''}"><span>${p.t}</span><span>${p.place}</span><span class="yr">${p.yr||'–'}</span></a></li>`).join('')}
 function match(k){const p=P[k];return !q||(p.no+p.t+p.place+p.type+p.d+p.de).toLowerCase().includes(q)}
 function vis(){
  let changed=false;
@@ -508,15 +520,15 @@ function proj(k){
   if(b.row)return `<div class="row" style="${pos(b.w||'f',b.at)}">${b.row.map(f=>fig(f,`flex:${arOf(f)} 1 0`)).join('')}</div>`;
   if(b.i!=null)return fig(b.i,b.c?`grid-column:${b.c[0]}/span ${b.c[1]}`:pos(b.w||'l',b.at),b.up?'up':'');
   if(b.p!=null)return `<div class="tx" style="grid-column:2/span 10"><p>${ko[b.p]||''}</p><p class="en">${en[b.p]||''}</p></div>`;
-  if(b.t)return `<div class="tx" style="grid-column:2/span 10"><p>${b.t}</p><p class="en">${b.e||''}</p></div>`;
+  if(b.t){const esc=x=>String(x).replace(/</g,'&lt;').replace(/>/g,'&gt;');return `<div class="tx${b.c?' nt':''}"${b.s?' data-pair="1"':''} style="grid-column:${b.c?b.c[0]+'/span '+b.c[1]:'2/span 10'}"><p>${esc(b.t)}</p><p class="en">${esc(b.e||'')}</p></div>`}
   return ''};
  const flow=p.flow||(p.seq?p.seq.map(g=>Array.isArray(g)?{row:g}:g):shots.map((i,n)=>n===0?{i,w:'f'}:i));
  const used=new Set(flow.filter(b=>b&&b.p!=null).map(b=>b.p));
- const tail=ko.map((_,i)=>i).filter(i=>i>0&&!used.has(i)).map(i=>({p:i}));
- pv.innerHTML=`<header class="phead"><h1>${p.no} ${p.t}</h1><div class="info">${dl(p.ko)}${dl(p.en)}</div>`+
-  `<div class="intro"><p>${ko[0]}</p><p class="en">${en[0]}</p></div></header>`+
+ const tail=p.full?[]:ko.map((_,i)=>i).filter(i=>i>0&&!used.has(i)).map(i=>({p:i}));
+ pv.innerHTML=`<header class="phead"><h1>${p.t}</h1><div class="info">${dl(p.ko)}${dl(p.en)}</div>`+
+  (p.full?`<div class="intro full"><div>${ko.map(x=>`<p>${x}</p>`).join('')}</div><div class="en">${en.map(x=>`<p>${x}</p>`).join('')}</div></div><button type="button" class="more" hidden>더보기 more</button></header>`:`<div class="intro"><p>${ko[0]}</p><p class="en">${en[0]}</p></div><button type="button" class="more" hidden>더보기 more</button></header>`)+
   `<div class="flow">${flow.concat(tail).map(block).join('')}</div>`;
- [...pv.querySelectorAll('.flow>*')].forEach((e,n)=>e.style.gridRow=String(n+1));
+ {let r=0,pr=false;[...pv.querySelectorAll('.flow>*')].forEach(e=>{if(!pr)r++;e.style.gridRow=String(r);pr=!!e.dataset.pair})}
  bar.innerHTML=`<a href="#p-${pk.no}">← previous</a><a href="#" aria-label="전체 작업으로">↑</a><a href="#p-${nk.no}">next →</a>`;
 }
 
@@ -551,7 +563,7 @@ document.addEventListener('click',e=>{if(justDragged){e.stopPropagation();e.prev
 /* lightbox: click any image on a project page to see it full screen */
 const lb=document.getElementById('lb'),lbf=document.getElementById('lbf');let lbList=[],lbAt=0;
 function lbShow(){const it=lbList[lbAt],p=P[cur],W=innerWidth-112,H=innerHeight-80;let w=W,h=w/it.ar;if(h>H){h=H;w=h*it.ar}
- lbf.style.width=w+'px';lbf.style.height=h+'px';lbf.innerHTML=it.src?`<img alt="" src="${it.src}">`:it.html;document.getElementById('lbc').textContent=`${p.no} ${p.t}, ${it.cap}  ${lbAt+1} / ${lbList.length}`}
+ lbf.style.width=w+'px';lbf.style.height=h+'px';lbf.innerHTML=it.src?`<img alt="" src="${it.src}">`:it.html;document.getElementById('lbc').textContent=`${p.t}, ${it.cap}  ${lbAt+1} / ${lbList.length}`}
 pv.addEventListener('click',e=>{const fb=e.target.closest('.flb button');if(fb){const fg=fb.closest('.flr'),n=+fb.dataset.n;
   fg.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i===n));fg.querySelectorAll('.flb button').forEach((x,i)=>{x.classList.toggle('on',i===n);x.setAttribute('aria-pressed',String(i===n))});
   fg.dataset.lb=String(+fg.dataset.base+n);return}
@@ -574,11 +586,26 @@ function route(){
  bar.classList.toggle('on',v==='proj');
  document.getElementById('ctl').style.display=v==='wall'?'':'none';
  document.getElementById('abl').toggleAttribute('aria-current',v==='about');
- document.querySelectorAll('.foot a[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===sec&&v==='wall'));
+ document.querySelectorAll('a[data-sec]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===sec&&v==='wall'));
  hover=-1;list();vis();
  if(v==='wall')pack(false);
  if(v!=='wall'||innerWidth>820)scrollTo(0,v==='wall'?0:(innerWidth<=820?document.querySelector('.right').offsetTop:0));
+ if(v==='proj'){fitIntro();requestAnimationFrame(fitIntro);document.fonts&&document.fonts.ready.then(fitIntro)}
 }
+
+/* fold long project text behind a more button */
+function fitIntro(){const it=pv.querySelector('.intro'),mo=pv.querySelector('.more');if(!it)return;
+ it.style.maxHeight='';it.classList.remove('clip');mo.hidden=true;
+ if(it.dataset.open)return;
+ const lim=innerWidth>820?Math.max(180,Math.round(innerHeight*.34)):Math.round(innerHeight*.45);
+ if(it.scrollHeight<=lim+40)return;
+ it.style.maxHeight=lim+'px';it.classList.add('clip');mo.hidden=false;mo.textContent='더보기 more';}
+pv.addEventListener('click',e=>{const mo=e.target.closest('.more');if(!mo)return;const it=pv.querySelector('.intro');
+ if(it.dataset.open){delete it.dataset.open;fitIntro()}else{it.dataset.open='1';it.style.maxHeight='';it.classList.remove('clip');mo.hidden=false;mo.textContent='접기 less'}});
+addEventListener('resize',()=>{if(pv.classList.contains('on'))fitIntro()});
+
+/* on phones, keep shuffle/search out of the way while the first screen (name, lamp, list) is showing */
+{const C=document.getElementById('ctl'),I=document.querySelector('.idx');const f=()=>C.classList.toggle('away',innerWidth<=820&&scrollY<I.offsetHeight-80);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 document.getElementById('home').addEventListener('click',e=>{e.preventDefault();if(location.hash)location.hash='';else route()});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')document.getElementById('lbn').click();if(e.key==='ArrowLeft')document.getElementById('lbp').click();return}if(cur<0||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')location.hash='p-'+P[(cur+1)%P.length].no;if(e.key==='ArrowLeft')location.hash='p-'+P[(cur-1+P.length)%P.length].no;if(e.key==='Escape')location.hash=''});
