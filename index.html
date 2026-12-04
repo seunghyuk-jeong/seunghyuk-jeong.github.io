@@ -103,6 +103,13 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .ab li{padding:1px 0}
 .ab .m{color:var(--mute);margin:0 0 6px}
 .ab .ct li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.ab .cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:28px}
+.ab .cv ul li{padding:2px 0}
+.ab .cv ul li>span:not(:first-child),.ab .cv ul:not(.ct):not(.dt) li span{display:block;color:var(--mute)}
+.ab .dt li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.ab .dt span{color:var(--mute);white-space:nowrap}
+@media(max-width:1100px){.ab .cv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ab .cv{grid-template-columns:minmax(0,1fr)}}
 .ab .ct span{color:var(--mute)}
 .ab .ct a{overflow-wrap:anywhere}
 .ab .ct a:hover{color:var(--hi)}
@@ -147,13 +154,17 @@ input{cursor:text !important}
     </section>
     <section class="pg" id="v-proj" aria-live="polite"></section>
     <section class="pg ab" id="v-about" aria-label="소개">
-      <p>정승혁. 고려대학교 건축학과(5년제) 21학번, 2026년 홍콩대학교 교환학생.</p>
+      <p>정승혁. 고려대학교 건축학과(5년제) 4학년, 2026년 홍콩대학교 교환학생.</p>
       <p>손으로 먼저 생각합니다. 스케치로 시작해 모형으로 확인하고, 도면으로 정리합니다. 철거 현장의 목재와 흙, 대나무처럼 그 땅에서 나오는 재료로 반복 가능한 구조 시스템을 만드는 데 관심이 있습니다.</p>
-      <p style="color:var(--mute)">Jeong Seunghyuk studies architecture at Korea University and is on exchange at the University of Hong Kong in 2026. He works by hand first: sketch, model, then drawing.</p>
-      <div class="cols">
-        <div><p class="m">writing</p><ul><li>거의격월간 몰라도되는데, 편집 동아리</li><li>jane jacobs 4–6장, arch401 발표</li><li>photographing, hku 리뷰 카드</li></ul></div>
-        <div><p class="m">tools</p><ul><li>hand sketch, models</li><li>rhino, grasshopper</li><li>indesign</li></ul></div>
-        <div><p class="m">contact</p><ul class="ct"><li><span>mail</span><a href="mailto:seunghyuk01@korea.ac.kr">seunghyuk01@korea.ac.kr</a></li><li><span>instagram</span><a href="https://www.instagram.com/seunghyuk.jeong/" target="_blank" rel="noopener">@seunghyuk.jeong</a></li></ul></div>
+      <p style="color:var(--mute)">Jeong Seunghyuk is a 4th-year Bachelor of Architecture candidate (5-year course) at Korea University, on exchange at the University of Hong Kong in 2026. He works by hand first: sketch, model, then drawing.</p>
+      <div class="cv">
+        <div><p class="m">education</p><ul><li>Korea University, Bachelor of Architecture<span>4th year candidate, 5-year course</span></li><li>The University of Hong Kong<span>Exchange, 2026</span></li></ul></div>
+        <div><p class="m">language</p><ul class="ct"><li><span>Korean</span>Native</li><li><span>English</span>Proficient (TOEFL iBT 102)</li></ul></div>
+        <div><p class="m">skills</p><ul><li>Rhinoceros, AutoCAD, D5 Render</li><li>Photoshop, Illustrator, InDesign</li><li>Physical model making</li></ul></div>
+        <div><p class="m">honors</p><ul class="dt"><li><span>Mar 2026</span>Featured Work, Korea University Pre-Graduation Exhibition &lt;Make’em, Make it!&gt;</li><li><span>Apr 2025</span>Shortlisted, RE:FORM Competition</li></ul></div>
+        <div><p class="m">activities</p><ul class="dt"><li><span>Jan 2026</span>Junglim Architecture Awards for Student 2026</li><li><span>Jul 2025</span>Exhibition Design, Korea University Graduation Exhibition &lt;Ground, Build, Re-ground&gt;</li><li><span>Feb 2025</span>Exhibition Design, Korea University Pre-Graduation Exhibition &lt;Tracing&gt;</li><li><span>Jun 2023</span>Ulsan Architecture Competition 2023</li><li><span>Jul 2022</span>Korean Rural Architecture Competition 2022</li></ul></div>
+        <div><p class="m">writing</p><ul><li>거의격월간 몰라도되는데<span>편집 동아리</span></li><li>Jane Jacobs 4–6장<span>ARCH401 발표</span></li><li>Photographing<span>HKU 리뷰 카드</span></li></ul></div>
+        <div><p class="m">contact</p><ul class="ct"><li><span>mail</span><a href="mailto:seunghyuk01@korea.ac.kr">seunghyuk01@korea.ac.kr</a></li><li><span>instagram</span><a href="https://www.instagram.com/seunghyuk.jeong/" target="_blank" rel="noopener">@seunghyuk.jeong</a></li><li><span>location</span>Seoul, Korea</li></ul></div>
       </div>
     </section>
   </main>
@@ -178,8 +189,8 @@ const P=[
    {p:1},
    {i:'diagram-02',c:[1,7]},{i:'diagram-03',c:[6,7],up:1},{i:'diagram-04',c:[2,7]},{i:'diagram-05',w:'f'},
    {i:'img-01',w:'f'},{i:'img-02',w:'l'},{i:'img-03',w:'l',at:'r'},{i:'img-04',w:'f'}],
-  ko:[['프로그램','공공 수영장, 커뮤니티 공간, 유수지'],['위치','서울 면목유수지'],['과정','설계 스튜디오 III'],['지도','장수현, 임근영'],['연도','2025']],
-  en:[['Program','Public pool, community space, retention basin'],['Site','Myeonmok Retention Basin, Seoul'],['Course','Design Studio III'],['Tutor','Soohyun Chang, Keunyoung Lim'],['Year','2025']],
+  ko:[['유형','개인 작업'],['프로그램','커뮤니티 센터, 유수지'],['위치','서울 면목유수지'],['과정','설계 스튜디오 III'],['지도','장수현, 임근영'],['연도','2025 봄']],
+  en:[['Type','Individual project'],['Program','Community center, reservoir'],['Site','Myeonmok Reservoir, Seoul'],['Course','Design Studio III'],['Tutor','Soohyun Chang, Keunyoung Lim'],['Year','Spring 2025']],
   d:['도심의 버려진 유수지를 사람들이 머물고 싶은 장소로 바꿀 수 있을까요? 홍수를 막기 위해 만들어진 면목유수지에 공공 수영장, 커뮤니티 공간을 결합해 새로운 도시 거점으로 만들고자 합니다. 우선 주거지와 중랑천을 가로막던 콘크리트 주차장을 걷어내고 빗물이 스며들 수 있는 흙바닥과 습지를 회복했습니다. 이렇게 모은 빗물과 하천수를 자연 정화해 순환시킴으로써, 도심의 온도를 낮추면서도 집중호우 시 본래의 방재 기능까지 유지하도록 구성했습니다.',
    '이를 실현하기 위해 빗물을 모으는 6.5m 크기의 기본 모듈과 수영장 등을 받치는 13m 크기의 대형 모듈을 반복해 배치하는 방식을 택했습니다. 크고작은 모듈의 조합을 통해 물길과 정원, 수영장은 물론 도서관·공연장·카페 같은 공간들을 입체적으로 담아냈습니다. 작은 단위에서 출발한 이 확장은 고립된 인프라 부지를 주변 도시 및 하천과 다시 연결하며, 한 방울의 물에서 시작된 파장이 도시 전반으로 퍼져나가는 공공 공간을 만듭니다.'],
   de:['Can a neglected urban retention basin be transformed into a place where people want to stay? This project aims to turn the Myeonmok Retention Basin—originally built for flood control—into a new urban hub by integrating a public swimming pool and community spaces. First, the concrete parking lot separating the residential area from Jungnangcheon Stream is removed to restore permeable soil and wetlands where rainwater can seep in. By naturally purifying and circulating the collected rainwater and stream water, the design lowers urban temperatures while maintaining the basin’s original flood-prevention function during heavy rainfall.',
@@ -203,10 +214,12 @@ const P=[
    {i:'aas/axon',c:[2,6]},
    {floors:[['aas/east-elev-crop','East'],['aas/north-elev-crop','North'],['aas/south-elev-crop','South'],['aas/west-elev-crop','West']],c:[4,7]},
    {i:'aas/p1015695',w:'l',at:'r'}],
-  ko:[['프로그램','전망대, 공공 공간'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025']],
-  en:[['Program','Viewing platforms, public space'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','2025']],
-  d:'정동의 역사 건물들 위로 전망대를 띄워, 담장 안에 있던 풍경을 모두가 나눠 보는 제안입니다.',
-  de:'Shared viewing platforms raised above the historic buildings of Jeong-dong.'},
+  ko:[['유형','개인 작업'],['프로그램','용도 전환, 공공 전망대'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025 가을'],['모형','1:100, PLA(3D 프린트), MDF, 석고, 뮤지엄 보드']],
+  en:[['Type','Individual project'],['Program','Adaptive reuse, public observatory'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','Fall 2025'],['Model','1:100, PLA (3D printed), MDF, plaster, museum board']],
+  d:['도시의 역사가 모두의 자산이라면, 그 지평선 역시 소수의 사치가 되어서는 안 됩니다. 정동 근대사의 조용한 증인인 신아빌딩은 서울 도시 조직의 중요한 결절점입니다. 그러나 주변 스카이라인이 배타적인 고층 건물로 채워지면서, 집단의 기억과 도시의 지평선을 누릴 권리는 점점 사유화되고 있습니다.',
+   '‘Above All Shared’는 이 역사적 건물을 공공의 쉼터로 바꾸는 용도 전환을 제안합니다. 떠 있는 전망대를 더해, 소수에게만 허락되던 서울 역사의 파노라마를 모든 시민에게 돌려주고자 합니다. 계산 설계로 시야와 구조의 가벼움을 최적화한 이 개입은 과거의 유산과 미래 도시의 민주적 열망 사이에 대화를 만듭니다. 단순한 리노베이션이 아니라, 사적 이익보다 공공의 공유지를 우선하는 도시에 대한 선언입니다.'],
+  de:['If the history of a city is a collective asset, its horizon should not be a private luxury. The Shina Building, a silent witness to the modern history of Jeong-dong, stands as a crucial node in Seoul’s urban fabric. However, as the surrounding skyline is increasingly dominated by exclusive high-rises, the collective memory and the right to the urban horizon are being privatized.',
+   '‘Above All Shared’ proposes an adaptive reuse of this historic structure, transforming it into a public sanctuary. By integrating a floating observatory, the project seeks to return the panoramic view of Seoul’s history—once reserved for the few—to the hands of all citizens. Utilizing computational design to optimize visibility and structural lightness, the intervention creates a dialogue between the heritage of the past and the democratic aspirations of the future city. It is not merely a renovation, but a manifesto for urbanism that prioritizes public commons over private interest.']},
  {no:'003',id:'shells',t:'four shells',type:'structure',place:'–',yr:'2026',dir:'sd',
   wall:['sd/photo-03','sd/photo-02','sd/sketch-4'],
   flow:[{i:'sd/photo-03',w:'f'},
