@@ -20,16 +20,28 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 'Inter Tight','Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr)}
+.app{display:grid;grid-template-columns:minmax(0,min(30vw,480px)) minmax(0,1fr)}
 .idx{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:14px 16px 14px max(1.4vw,14px);overflow-y:auto}
-.me{display:block}
+.me{display:block;position:relative;z-index:2;background:var(--bg)}
 .lampset{display:flex;flex-direction:column;align-items:flex-start;flex:1 0 auto;padding-top:20px}
-.lamp{display:block;margin:0 0 0 calc(-1*max(1.4vw,14px));padding:0;border:0;background:none;width:min(200px,100%);align-self:flex-start;pointer-events:none}
+.lamp{display:block;margin:0 0 0 calc(-1*max(1.4vw,14px));padding:0;border:0;background:none;width:min(140px,100%);align-self:flex-start;pointer-events:none}
 .lamp svg{display:block;width:100%;height:auto;overflow:visible}
+.lamp{will-change:transform}
 .lamp .inner{transition:fill .25s}.lamp .glow{transition:opacity .3s}
 .lamp.on .inner{fill:url(#lg)}.lamp.on .glow{opacity:.75}
 .sw:focus-visible{outline:1px dotted var(--mute)}
-.sw{display:block;padding:0;border:0;background:none;width:96px;margin:auto 0 18px calc(-1*max(1.4vw,14px));-webkit-tap-highlight-color:transparent}
+.lampset{position:relative}
+.sw{touch-action:none;user-select:none;-webkit-user-select:none}
+.memo{position:absolute;z-index:5;width:15px;height:20px;padding:0;border:0;background:#fff36b;box-shadow:0 0 0 1px #e8d94a inset;font:inherit;font-size:12px;line-height:1.45;text-align:left;color:var(--ink);overflow:hidden;transition:width .2s,height .2s;animation:memoIn .35s ease-out}
+.memo[hidden]{display:none}
+.memo .memo-t{display:none}
+.memo.open{width:210px;height:auto;padding:9px 10px 10px;transform:translateY(calc(-100% + 20px))}
+.memo.open .memo-t{display:block}
+.memo b{font-weight:500}
+.memo em{display:block;font-style:normal;color:#6b6a55;margin-top:6px}
+@keyframes memoIn{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+
+.sw{display:block;padding:0;border:0;background:none;width:67px;margin:auto 0 18px calc(-1*max(1.4vw,14px));-webkit-tap-highlight-color:transparent}
 .sw svg{display:block;width:100%;height:auto}
 .sw .rt,.sw .rb{transition:fill .12s}
 .sw.on .rt{fill:#e4e4e1}.sw.on .rb{fill:#fff}
@@ -42,6 +54,7 @@ button,input{font:inherit;color:inherit}
 .list .yr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .list li.out{display:none}
 .foot{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:28px}
+.foot #abl{margin-left:auto}
 .foot a:hover,.foot a[aria-current],.ctl a:hover,.ctl a[aria-current]{color:var(--hi)}
 .right{position:relative;min-height:100vh;padding:14px max(1.4vw,14px) 80px 0}
 .wall{position:relative}
@@ -111,7 +124,7 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .lb .x{top:6px;right:10px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
 .lb p{position:absolute;left:14px;bottom:8px;margin:0}
 .lb button:hover{color:var(--hi)}
-.bar{position:fixed;left:34%;right:0;bottom:0;z-index:25;display:none;justify-content:space-between;padding:8px max(1.4vw,14px) 10px 0;background:var(--bg)}
+.bar{position:fixed;left:min(30vw,480px);right:0;bottom:0;z-index:25;display:none;justify-content:space-between;padding:8px max(1.4vw,14px) 10px 0;background:var(--bg)}
 .bar.on{display:none}
 #v-proj{margin-right:calc(-1*max(1.4vw,14px))}
 #v-proj .phead,#v-proj .tx{padding-right:max(1.4vw,14px)}
@@ -134,9 +147,19 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 .ab .ct span{color:var(--mute)}
 .ab .ct a{overflow-wrap:anywhere}
 .ab .ct a:hover{color:var(--hi)}
-@media(min-width:1400px){.app{grid-template-columns:480px minmax(0,1fr)}.bar{left:480px}}
+.side{position:fixed;top:10px;left:calc(min(30vw,480px) - 30px);z-index:30;background:var(--bg);border:0;padding:4px 6px;font:inherit;color:var(--mute);line-height:1}
+.side:hover{color:var(--hi)}
+.app.min{grid-template-columns:0 minmax(0,1fr)}
+.app.min .idx{visibility:hidden;padding:0;overflow:hidden}
+.app.min .right{padding-left:calc(max(1.4vw,14px) + 26px)}
+body.min .side{left:max(1.4vw,14px)}
+@media(min-width:821px){.list a{grid-template-columns:minmax(0,1fr) auto}.list a span:nth-child(2){text-align:right;white-space:nowrap}.list a span:nth-child(3){display:none}.idx{padding-right:14px}}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .app.min{grid-template-columns:minmax(0,1fr)}
+ .app.min .idx{visibility:visible;padding:14px;overflow:visible}
+ .app.min .right{padding-left:14px}
  .idx{position:static;height:100vh;height:100svh;padding:14px}
  .lampset{align-items:stretch}
  .lamp{width:170px}
@@ -188,13 +211,15 @@ input{cursor:text !important}
 <g stroke-width="2" stroke="#7d7d79"><path d="M116 54 L117.5 71"/><path d="M122 52 L123 69"/><path d="M129.5 50 L130.5 67"/><path d="M137.5 48 L138.5 64"/><path d="M144.5 47 L145.5 62"/><path d="M150 47 L150.6 57"/></g>
 <ellipse class="glow" cx="152" cy="158" rx="58" ry="10" transform="rotate(-11.9 152 151)" fill="#ffd36e" stroke="none" filter="url(#gb)" opacity="0"/>
 <ellipse class="inner" cx="152" cy="151.2" rx="58" ry="6.4" transform="rotate(-11.9 152 151.2)" fill="#ececea"/>
-</svg></div><button class="sw" id="sw" type="button" aria-label="lamp switch" aria-pressed="false"><svg viewBox="0 0 110 204" fill="none" stroke-linejoin="round">
-<path d="M0 14 C30 9 50 21 64 29 C80 38 88.3 53.8 91.3 67.8 M76.7 136.2 C79.6 150 73 161 62 171 C48 183 30 186 18 185 C10 184 5 189 0 191" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
-<g transform="translate(84 102) rotate(12)" stroke="#8a8a86" stroke-width="1" stroke-linecap="round">
+</svg></div><button class="sw" id="sw" type="button" aria-label="lamp switch" aria-pressed="false" title="눌러서 켜고 끄기 · 선을 잡아당기면 뽑혀요"><svg viewBox="0 0 110 204" fill="none" stroke-linejoin="round">
+<path d="M0 14 C30 9 50 21 64 29 C80 38 88.3 53.8 91.3 67.8" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+<path class="cb" d="M76.7 136.2 C79.6 150 73 161 62 171 C48 183 30 186 18 185 C10 184 5 189 0 191" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+<g class="plug" transform="translate(-40 191) rotate(0) scale(2)" stroke="#8a8a86" stroke-width=".5" stroke-linecap="round"><rect x="-12" y="-4.5" width="12" height="9" rx="1.6" fill="#fff"/><path d="M-12 -2.2 H-17 M-12 2.2 H-17"/></g>
+<g class="bd" transform="translate(84 102) rotate(12)" stroke="#8a8a86" stroke-width="1" stroke-linecap="round">
 <path d="M-15 -26 C-15 -32 -12 -35 -6 -35 H6 C12 -35 15 -32 15 -26 V26 C15 32 12 35 6 35 H-6 C-12 35 -15 32 -15 26 Z" fill="#fff"/>
 <path class="rt" d="M-8 0 V-11 C-8 -15 -5 -17 0 -17 C5 -17 8 -15 8 -11 V0 Z" fill="#fff"/>
 <path class="rb" d="M-8 0 V11 C-8 15 -5 17 0 17 C5 17 8 15 8 11 V0 Z" fill="#e4e4e1"/>
-</g></svg></button></div>
+</g></svg></button><button type="button" class="memo" id="memo" hidden aria-expanded="false" aria-label="메모"><span class="memo-t"><b>이 스위치는 다른 방문자들과 연결되어 있어요.</b> 누군가 켜고 끄면 여기서도 똑같이 켜지고 꺼져요. 정신없으면 선을 잡아당겨 코드를 뽑아 주세요.<em>This switch is shared with everyone on the site, so when someone flips it, your lamp flips too. If it gets distracting, pull the cord to unplug.</em></span></button></div>
         <ol class="list" id="list"></ol>
     <nav class="foot" aria-label="섹션"><a href="#sketches" data-sec="sketches">sketches</a><a href="#models" data-sec="models">models</a><a href="#about" id="abl">about</a></nav>
   </aside>
@@ -219,6 +244,7 @@ input{cursor:text !important}
   </main>
 </div>
 
+<button type="button" class="side" id="side" aria-label="사이드바 접기" aria-expanded="true">‹</button>
 <div class="ctl" id="ctl"><button type="button" id="shuffle">shuffle</button><input id="q" type="search" placeholder="search" aria-label="프로젝트 검색"></div>
 <nav class="bar" id="bar" aria-label="프로젝트 이동"></nav>
 <div class="tip" id="tip"></div>
@@ -269,8 +295,8 @@ const P=[
   ko:[['유형','개인 작업'],['프로그램','용도 전환, 공공 전망대'],['위치','서울 정동'],['과정','설계 스튜디오 IV'],['지도','장수현'],['연도','2025 가을']],
   en:[['Type','Individual project'],['Program','Adaptive reuse, public observatory'],['Site','Jeong-dong, Seoul'],['Course','Design Studio IV'],['Tutor','Soohyun Chang'],['Year','Fall 2025']],
   full:1,
-  d:["누가 돈 주고 하늘을 봅니까? 오늘날 정동의 역사적 풍경과 서울의 스카이라인을 조망할 권리는 높은 임대료를 지불할 수 있는 소수의 전유물이 되었습니다. 본 프로젝트는 '원본'이라는 이름으로 건물의 덧대어진 역사를 지워버리는 일반적인 재생 방식에서 벗어나, 신아빌딩의 현재 모습과 일상을 온전히 보존하는 길을 택했습니다. 대신 8개의 CFT 기둥과 가새, 전단벽 코어로 지지되는 지름 50m 규모의 독립된 공중 전망대를 지상 50m 위에 띄워, 기존 건물에 물리적 부담을 주지 않으면서도 모든 시민에게 조망의 권리를 돌려줍니다.", "전망대는 덕수궁과 정동교회 등 역사적 좌표를 정밀하게 조준하는 '렌즈(The Lens)' 모듈과, 서울의 변화하는 도시 파노라마를 담으며 이중 외피로 작동하는 '필터(The Filter)' 모듈로 구성됩니다. 하부의 로어 데크에서 시작해 카페와 전시 공간, 중정이 어우러진 미들 데크를 거쳐 사방이 열린 어퍼 데크 광장에 이르기까지, 방문객들은 입체적인 동선을 따라 과거와 현재를 동시에 경험합니다. 트러스 내부에 설비를 통합한 바닥 공조 시스템과 유니버설 디자인, 그리고 도시를 비추는 천장 반사판을 통해, 건물을 짓누르지 않으면서도 시민 모두에게 열려 있는 공중의 거실을 구현했습니다."],
-  de:["Who pays to look at the sky? Today, the right to view Jeong-dong’s historic landscape and Seoul’s skyline has become the private privilege of those who can afford high rents. Rather than erasing later additions in pursuit of a singular \"original\" state, this project preserves the Sin-a Building and its daily life entirely untouched. Instead, a 50-metre-wide public observatory floats 50 metres above the ground, independently supported by eight CFT columns, bracing, and a shear wall core—returning panoramic views to all citizens without burdening the historic structure.", "The observatory is defined by two viewing modules: \"The Lens,\" angled precisely towards historic landmarks like Deoksugung Palace, and \"The Filter,\" a pixel-like double-skin facade framing the wider urban panorama while regulating light and thermal loads. Rising from the Lower Deck through the salon-like Middle Deck with its central courtyard to the open-air Upper Deck plaza, visitors experience past and present simultaneously. Integrating building services within the truss floor, universal accessibility, and ceiling reflectors that mirror the city below, the project creates an inclusive urban living room suspended above history."]},
+  d:["누가 돈 주고 하늘을 봅니까? 오늘날 정동의 역사적 풍경과 서울의 스카이라인을 조망할 권리는 높은 임대료를 지불할 수 있는 소수의 전유물이 되었습니다. 또한 본 프로젝트는 '원본'이라는 이름으로 건물의 덧대어진 역사를 지워버리는 일반적인 재생 방식에서 벗어나, 신아빌딩의 현재 모습과 일상을 온전히 보존하는 길을 택했습니다. 대신 8개의 CFT 기둥과 가새, 전단벽 코어로 지지되는 지름 50m 규모의 독립된 공중 전망대를 지상 50m 위에 띄워, 기존 건물에 물리적 부담을 주지 않으면서도 모든 시민에게 조망의 권리를 돌려줍니다."],
+  de:["Who pays to look at the sky? Today, the right to view Jeong-dong’s historic landscape and Seoul’s skyline has become the private privilege of those who can afford high rents. Rather than erasing later additions in pursuit of a singular \"original\" state, this project preserves the Sin-a Building and its daily life entirely untouched. Instead, a 50-metre-wide public observatory floats 50 metres above the ground, independently supported by eight CFT columns, bracing, and a shear wall core—returning panoramic views to all citizens without burdening the historic structure."]},
  {no:'003',id:'shells',t:'four shells',type:'structure',place:'–',yr:'2026',dir:'sd',
   wall:['sd/photo-03','sd/photo-02','sd/sketch-4'],
   flow:[{i:'sd/photo-03',w:'f'},
@@ -291,8 +317,8 @@ const P=[
   ko:[['유형','개인 작업'],['프로그램','모듈러, 주거'],['위치','서울 동자동'],['과정','설계 스튜디오 V'],['지도','박상욱'],['연도','2026 봄']],
   en:[['Type','Individual project'],['Program','Modular, housing'],['Site','Dongja-dong, Seoul'],['Course','Design Studio V'],['Tutor','Sangwook Park'],['Year','Spring 2026']],
   full:1,
-  d:["언제까지 모든 것을 소거하고 다시 지어야 할까요? 그 땅에 존재하는 재료를 활용해 건물을 지을 수는 없는 걸까요? 본 프로젝트는 노후 도심을 전면 철거하는 관행 대신 기존 재료와 산업 부산물을 활용한 순환적 주거 건축을 제안합니다. 목재 산업의 자투리 목재와 운송업의 폐팔레트를 재가공하고, 현장에서 채취한 흙을 결합해 하이브리드 바닥판을 고안했습니다. 각도를 번갈아 배치해 톱니처럼 흙과 맞물리는 목재 판재 양단을 케이블로 팽팽하게 당겨 아치와 같은 압축 구조 원리를 구현했습니다. 이 슬래브 유닛을 쇠못 없이 목재 끼움 방식으로 조립되는 순수 목구조 프레임이 지지합니다.", "이 구조 시스템은 3.6m × 3.6m 크기의 기본 모듈을 바탕으로 아파트 단지까지 유연하게 확장됩니다. 외부로 돌출된 목재 프레임은 바닥판의 인장력을 잡아주는 구조적 역할과 동시에 빗물을 처리하는 홈통 기능을 겸합니다. 아치형 슬래브의 형태가 입면의 조형 요소로 고스란히 드러나도록 했습니다. 폐기물을 구조 부재로 치환하고 해체와 재조립이 가능한 구축 방식을 통해, 환경적 부담을 최소화하는 새로운 재개발 대안을 제시합니다."],
-  de:["How long should we continue to erase everything and build anew? Could we not construct buildings using the materials already present on the site? Instead of the conventional practice of total demolition in ageing urban areas, this project proposes a circular housing model built from existing materials and industrial by-products. Reclaiming offcuts from the timber industry and discarded shipping pallets, it introduces a hybrid floor slab combined with locally sourced earth. Timber planks arranged at alternating angles interlock with compacted soil like teeth, while tension cables pull both ends to create an arch-like compression system. These slab units are supported by a nail-free, interlocking timber frame.", "Based on a repeatable 3.6 m × 3.6 m module, this structural system scales flexibly up to multi-family apartment complexes. Protruding exterior timber frames act as structural tension ties while doubling as rainwater downpipes, allowing the arched slab profile to read directly on the facade. By turning waste into primary structural components through a demountable assembly, the project offers a low-impact alternative to tabula rasa urban redevelopment."]},
+  d:["언제까지 모든 것을 소거하고 다시 지어야 할까요? 그 땅에 존재하는 재료를 활용해 건물을 지을 수는 없는 걸까요? 본 프로젝트는 노후 도심을 전면 철거하는 관행 대신 기존 재료와 산업 부산물을 활용한 순환적 주거 건축을 제안합니다. 목재 산업의 자투리 목재와 운송업의 폐팔레트를 재가공하고, 현장에서 채취한 흙을 결합해 하이브리드 바닥판을 고안했습니다. 각도를 번갈아 배치해 톱니처럼 흙과 맞물리는 목재 판재 양단을 케이블로 팽팽하게 당겨 아치와 같은 압축 구조 원리를 구현했습니다. 이 슬래브 유닛을 쇠못 없이 목재 끼움 방식으로 조립되는 순수 목구조 프레임이 지지합니다."],
+  de:["How long should we continue to erase everything and build anew? Could we not construct buildings using the materials already present on the site? Instead of the conventional practice of total demolition in ageing urban areas, this project proposes a circular housing model built from existing materials and industrial by-products. Reclaiming offcuts from the timber industry and discarded shipping pallets, it introduces a hybrid floor slab combined with locally sourced earth. Timber planks arranged at alternating angles interlock with compacted soil like teeth, while tension cables pull both ends to create an arch-like compression system. These slab units are supported by a nail-free, interlocking timber frame."]},
 {no:'005',id:'carossa',t:"ca' rossa",type:'competition',place:'lison, it',yr:'2026',dir:'lwn',
   wall:['v0','ground-floor-plan','v2','d4','s1','v4','v5'],
   flow:[{i:'v0',w:'f'},
@@ -439,7 +465,7 @@ const lab=t=>t.lab||MODE[t.m];
 const key=t=>t.k+'-'+t.n;
 const media=t=>t.src?`<img alt="" loading="lazy" src="${t.src}" onerror="this.onerror=null;this.src=this.src.replace('/sm/','/')">`:IMG[key(t)]?`<img alt="" src="${IMG[key(t)]}">`:art(P[t.k].id,t.m,t.ar,t.n+t.k);
 
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let seed=1+Math.floor(Math.random()*2147483646);const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 let order=T.map((t,i)=>i);
 function shuffleOrder(){for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}T.forEach(t=>t.r=.55+rnd()*.42)}
 shuffleOrder();
@@ -606,6 +632,17 @@ addEventListener('resize',()=>{if(pv.classList.contains('on'))fitIntro()});
 
 /* on phones, keep shuffle/search out of the way while the first screen (name, lamp, list) is showing */
 {const C=document.getElementById('ctl'),I=document.querySelector('.idx');const f=()=>C.classList.toggle('away',innerWidth<=820&&scrollY<I.offsetHeight-80);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+
+/* collapse the left sidebar (desktop) */
+{const B=document.getElementById('side'),A=document.querySelector('.app');
+ const set=m=>{A.classList.toggle('min',m);document.body.classList.toggle('min',m);B.textContent=m?'›':'‹';B.setAttribute('aria-expanded',!m);B.setAttribute('aria-label',m?'사이드바 펼치기':'사이드바 접기');
+  try{localStorage.setItem('side',m?'1':'0')}catch(_){};requestAnimationFrame(()=>{try{pack(false)}catch(_){};if(pv.classList.contains('on'))fitIntro()})};
+ B.addEventListener('click',()=>set(!A.classList.contains('min')));
+ let v=null;try{v=localStorage.getItem('side')}catch(_){}if(v==='1')set(true)}
+
+/* desktop: the sidebar stays, but the lamp and its switch scroll away with the page */
+{const LP=[document.getElementById('lamp'),document.getElementById('sw'),document.getElementById('memo')];let tk=false;const f=()=>{tk=false;const t=innerWidth>820&&scrollY>0?`translateY(${-scrollY}px)`:'';LP.forEach(e=>e.style.translate=t?`0 ${-scrollY}px`:'')};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()}
 document.getElementById('home').addEventListener('click',e=>{e.preventDefault();if(location.hash)location.hash='';else route()});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')document.getElementById('lbn').click();if(e.key==='ArrowLeft')document.getElementById('lbp').click();return}if(cur<0||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')location.hash='p-'+P[(cur+1)%P.length].no;if(e.key==='ArrowLeft')location.hash='p-'+P[(cur-1+P.length)%P.length].no;if(e.key==='Escape')location.hash=''});
@@ -613,12 +650,44 @@ route();
 }
 </script>
 <script>
-(()=>{const L=document.getElementById('lamp'),W=document.getElementById('sw');
+(()=>{const L=document.getElementById('lamp'),W=document.getElementById('sw'),M=document.getElementById('memo'),S=W.parentElement;
 const DB='https://portfolio-32663-default-rtdb.asia-southeast1.firebasedatabase.app/lamp.json';
-const apply=on=>{L.classList.toggle('on',on);W.classList.toggle('on',on);W.setAttribute('aria-pressed',on)};
-W.addEventListener('click',e=>{e.preventDefault();const on=!W.classList.contains('on');apply(on);
- fetch(DB,{method:'PUT',body:JSON.stringify(on)}).catch(()=>{})});
-try{const es=new EventSource(DB);es.addEventListener('put',e=>{try{const d=JSON.parse(e.data);if(d.path==='/')apply(d.data===true)}catch(_){}})}catch(_){}
+const cb=W.querySelector('.cb'),pl=W.querySelector('.plug'),bd=W.querySelector('.bd');
+const IN={c:[76.7,136.2,79.6,150,73,161,62,171,48,183,30,186,18,185,10,184,5,189,0,191],p:[-40,191,0]};
+const OUT={c:[76.7,136.2,79.6,151,78,165,71,174,64,183,56,187,50,188.5,46,189.5,43,190.3,40,191],p:[40,191,-6]};
+const draw=(A,B,t)=>{const c=A.c.map((v,i)=>v+(B.c[i]-v)*t),p=A.p.map((v,i)=>v+(B.p[i]-v)*t);
+ cb.setAttribute('d',`M${c[0]} ${c[1]} C${c.slice(2,8).join(' ')} C${c.slice(8,14).join(' ')} C${c.slice(14,20).join(' ')}`);
+ pl.setAttribute('transform',`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(2)`)};
+const tween=(A,B,ms)=>{const t0=performance.now();const f=n=>{let t=Math.min(1,(n-t0)/ms);const e=t<1?1-Math.pow(1-t,3)*(1+2.2*Math.sin(t*Math.PI)*0):1;draw(A,B,1-Math.pow(1-t,3));if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+let on=false,plugged=true,es=null,mine=null,first=true,hits=[];
+const show=()=>{const lit=on&&plugged;L.classList.toggle('on',lit);W.classList.toggle('on',on);W.setAttribute('aria-pressed',on)};
+const place=()=>{if(M.hidden)return;const mob=innerWidth<=820;M.style.top=(W.offsetTop+W.offsetHeight*.38)+'px';
+ if(mob){M.style.left='auto';M.style.right=(S.clientWidth-W.offsetLeft+4)+'px'}else{M.style.right='auto';M.style.left=(W.offsetLeft+W.offsetWidth+4)+'px'}};
+const memo=()=>{if(!M.hidden||!plugged)return;M.hidden=false;place()};
+const connect=()=>{try{es=new EventSource(DB);es.addEventListener('put',e=>{try{const d=JSON.parse(e.data);if(d.path!=='/')return;const v=d.data===true;
+  const echo=mine&&Date.now()-mine.t<3000&&mine.v===v;
+  if(!first&&!echo&&v!==on){const n=Date.now();hits=hits.filter(x=>n-x<30000);hits.push(n);if(hits.length>=3)memo()}
+  first=false;on=v;show()}catch(_){}})}catch(_){}};
+const unplug=()=>{if(!plugged)return;plugged=false;W.classList.add('unp');W.setAttribute('aria-label','lamp switch, unplugged');
+ if(es){es.close();es=null}tween(IN,OUT,520);show();M.hidden=true;M.classList.remove('open');try{localStorage.setItem('unplug','1')}catch(_){}};
+const plug=()=>{if(plugged)return;plugged=true;first=true;hits=[];W.classList.remove('unp');W.setAttribute('aria-label','lamp switch');
+ tween(OUT,IN,420);connect();show();try{localStorage.removeItem('unplug')}catch(_){}};
+/* drag the switch away to pull the plug */
+let dg=null,dragged=false;
+W.addEventListener('pointerdown',e=>{dg={x:e.clientX,y:e.clientY};dragged=false;W.setPointerCapture(e.pointerId)});
+W.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y,d=Math.hypot(dx,dy);
+ if(d>6)dragged=true;const k=Math.min(1,14/Math.max(d,1));bd.setAttribute('transform',`translate(${84+dx*k*.6} ${102+dy*k*.6}) rotate(12)`);
+ if(d>38&&plugged){unplug();dg=null;bd.setAttribute('transform','translate(84 102) rotate(12)')}});
+const end=()=>{dg=null;bd.setAttribute('transform','translate(84 102) rotate(12)')};
+W.addEventListener('pointerup',end);W.addEventListener('pointercancel',end);
+W.addEventListener('click',e=>{e.preventDefault();if(dragged){dragged=false;return}
+ if(!plugged){plug();return}
+ on=!on;show();mine={v:on,t:Date.now()};fetch(DB,{method:'PUT',body:JSON.stringify(on)}).catch(()=>{})});
+M.addEventListener('click',()=>{const o=M.classList.toggle('open');M.setAttribute('aria-expanded',o);place()});
+addEventListener('resize',place);
+let u=null;try{u=localStorage.getItem('unplug')}catch(_){}
+if(u==='1'){plugged=false;W.classList.add('unp');draw(IN,OUT,1)}else connect();
+show();
 })();
 </script>
 </body>
