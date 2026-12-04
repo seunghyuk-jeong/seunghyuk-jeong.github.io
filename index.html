@@ -587,9 +587,11 @@ route();
 </script>
 <script>
 (()=>{const L=document.getElementById('lamp'),W=document.getElementById('sw');
-const set=on=>{L.classList.toggle('on',on);W.classList.toggle('on',on);W.setAttribute('aria-pressed',on);try{localStorage.setItem('lamp',on?'1':'0')}catch(e){}};
-W.addEventListener('click',e=>{e.preventDefault();set(!W.classList.contains('on'))});
-let v=null;try{v=localStorage.getItem('lamp')}catch(e){}if(v==='1')set(true);
+const DB='https://portfolio-32663-default-rtdb.asia-southeast1.firebasedatabase.app/lamp.json';
+const apply=on=>{L.classList.toggle('on',on);W.classList.toggle('on',on);W.setAttribute('aria-pressed',on)};
+W.addEventListener('click',e=>{e.preventDefault();const on=!W.classList.contains('on');apply(on);
+ fetch(DB,{method:'PUT',body:JSON.stringify(on)}).catch(()=>{})});
+try{const es=new EventSource(DB);es.addEventListener('put',e=>{try{const d=JSON.parse(e.data);if(d.path==='/')apply(d.data===true)}catch(_){}})}catch(_){}
 })();
 </script>
 </body>
