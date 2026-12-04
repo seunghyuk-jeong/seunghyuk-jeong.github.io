@@ -22,7 +22,17 @@ a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr)}
 .idx{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:14px 16px 14px max(1.4vw,14px);overflow-y:auto}
-.me{display:block;margin-bottom:auto;padding-bottom:40px}
+.me{display:block;margin-bottom:0;padding-bottom:18px}
+.lampset{display:flex;flex-direction:column;align-items:flex-start;flex:1 0 auto}
+.lamp{display:block;margin:0 0 0 calc(-1*max(1.4vw,14px));padding:0;border:0;background:none;width:min(200px,100%);align-self:flex-start;pointer-events:none}
+.lamp svg{display:block;width:100%;height:auto;overflow:visible}
+.lamp .inner{transition:fill .25s}.lamp .glow{transition:opacity .3s}
+.lamp.on .inner{fill:url(#lg)}.lamp.on .glow{opacity:.75}
+.sw:focus-visible{outline:1px dotted var(--mute)}
+.sw{display:block;padding:0;border:0;background:none;width:96px;margin:auto 0 18px calc(-1*max(1.4vw,14px));-webkit-tap-highlight-color:transparent}
+.sw svg{display:block;width:100%;height:auto}
+.sw .rt,.sw .rb{transition:fill .12s}
+.sw.on .rt{fill:#e4e4e1}.sw.on .rb{fill:#fff}
 .me span{color:var(--mute)}
 .list{list-style:none;margin:0;padding:0}
 .list a{display:grid;grid-template-columns:34px minmax(0,1.5fr) minmax(0,1fr) 38px;gap:10px;padding:1px 0;min-height:22px;align-items:baseline}
@@ -117,7 +127,12 @@ body.grabbing,body.grabbing *{cursor:grabbing !important;user-select:none}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
  .idx{position:static;height:auto;padding:14px}
- .me{padding-bottom:28px}
+ .me{padding-bottom:10px}
+ .lampset{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+ .lamp{width:170px}
+ .lampset{align-items:center;flex:none}
+ .sw{width:64px;margin:0 -14px 0 0}
+ .sw svg{transform:scaleX(-1)}
  .right{padding:10px 14px 80px}
  .bar{left:0;padding-left:14px}
  .info,.intro,.tx{grid-template-columns:minmax(0,1fr)}
@@ -144,7 +159,30 @@ input{cursor:text !important}
 <div class="app">
   <aside class="idx">
     <a class="me" href="#" id="home">정승혁 <span>jeong seunghyuk</span><br><span>architecture, korea university / hku</span></a>
-    <ol class="list" id="list"></ol>
+    <div class="lampset"><div class="lamp" id="lamp" aria-hidden="true"><svg viewBox="0 0 218 178" fill="#fff" stroke="#8a8a86" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+<defs><radialGradient id="lg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".6" stop-color="#ffe39a"/><stop offset="1" stop-color="#f6c766"/></radialGradient>
+<filter id="gb" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<path class="cable" d="M126 29 C124 16 116 9 104 8 C88 7 72 9 69 24 C66 38 72 52 79 64" fill="none" stroke-width=".9"/>
+<path d="M-4 112 L73 71 L77 79 L-4 120 Z"/>
+<path d="M-4 131 L70 85 L73 93 L-4 140 Z"/>
+<path d="M72 64 L86 62 L101 81 L90 92 L72 89 L68 76 Z"/>
+<circle cx="80" cy="67" r="2"/><circle cx="72" cy="86" r="2"/><circle cx="92" cy="85" r="2"/>
+<path d="M92 80 L113 80 L114 87 L93 88 Z"/><path d="M97 79 v10 M101 79 v10" stroke-width=".7"/>
+<path d="M108 84 C99 96 95.8 124 95.25 163.16 A58 6.4 -11.9 0 0 208.75 139.24 C205 108 182 84 153 78 Z"/>
+<path d="M109 40 C109 34 120 30 129 30 C139 30 150 32 150 37 L152 77 C140 86 120 88 110 84 Z"/>
+<path d="M109 40 C113 44 146 42 150 37" fill="none" stroke-width=".7"/>
+<path d="M123 30 L124 26 C126 24 132 24 134 26 L134 30" />
+<g stroke-width="2" stroke="#7d7d79"><path d="M116 54 L117.5 71"/><path d="M122 52 L123 69"/><path d="M129.5 50 L130.5 67"/><path d="M137.5 48 L138.5 64"/><path d="M144.5 47 L145.5 62"/><path d="M150 47 L150.6 57"/></g>
+<ellipse class="glow" cx="152" cy="158" rx="58" ry="10" transform="rotate(-11.9 152 151)" fill="#ffd36e" stroke="none" filter="url(#gb)" opacity="0"/>
+<ellipse class="inner" cx="152" cy="151.2" rx="58" ry="6.4" transform="rotate(-11.9 152 151.2)" fill="#ececea"/>
+</svg></div><button class="sw" id="sw" type="button" aria-label="lamp switch" aria-pressed="false"><svg viewBox="0 0 110 204" fill="none" stroke-linejoin="round">
+<path d="M0 14 C30 9 50 21 64 29 C80 38 88.3 53.8 91.3 67.8 M76.7 136.2 C79.6 150 73 161 62 171 C48 183 30 186 18 185 C10 184 5 189 0 191" stroke="#8a8a86" stroke-width=".85" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+<g transform="translate(84 102) rotate(12)" stroke="#8a8a86" stroke-width="1" stroke-linecap="round">
+<path d="M-15 -26 C-15 -32 -12 -35 -6 -35 H6 C12 -35 15 -32 15 -26 V26 C15 32 12 35 6 35 H-6 C-12 35 -15 32 -15 26 Z" fill="#fff"/>
+<path class="rt" d="M-8 0 V-11 C-8 -15 -5 -17 0 -17 C5 -17 8 -15 8 -11 V0 Z" fill="#fff"/>
+<path class="rb" d="M-8 0 V11 C-8 15 -5 17 0 17 C5 17 8 15 8 11 V0 Z" fill="#e4e4e1"/>
+</g></svg></button></div>
+        <ol class="list" id="list"></ol>
     <nav class="foot" aria-label="섹션"><a href="#drawings" data-sec="drawings">drawings</a><a href="#sketches" data-sec="sketches">sketches</a><a href="#models" data-sec="models">models</a><a href="#about" id="abl">about</a></nav>
   </aside>
 
@@ -546,6 +584,13 @@ addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')document.getElementById('lbn').click();if(e.key==='ArrowLeft')document.getElementById('lbp').click();return}if(cur<0||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')location.hash='p-'+P[(cur+1)%P.length].no;if(e.key==='ArrowLeft')location.hash='p-'+P[(cur-1+P.length)%P.length].no;if(e.key==='Escape')location.hash=''});
 route();
 }
+</script>
+<script>
+(()=>{const L=document.getElementById('lamp'),W=document.getElementById('sw');
+const set=on=>{L.classList.toggle('on',on);W.classList.toggle('on',on);W.setAttribute('aria-pressed',on);try{localStorage.setItem('lamp',on?'1':'0')}catch(e){}};
+W.addEventListener('click',e=>{e.preventDefault();set(!W.classList.contains('on'))});
+let v=null;try{v=localStorage.getItem('lamp')}catch(e){}if(v==='1')set(true);
+})();
 </script>
 </body>
 </html>
